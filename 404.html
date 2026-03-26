@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>404 — Edge-X.ai</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      font-family: 'Inter', sans-serif;
+      background: #0A0A0F;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+      position: relative;
+    }
+    /* Dot grid background */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(1px 1px at 20px 20px, rgba(30,30,46,0.8) 0%, transparent 100%);
+      background-size: 40px 40px;
+      opacity: 0.4;
+      z-index: 0;
+    }
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+    }
+    .code {
+      font-size: clamp(80px, 20vw, 160px);
+      font-weight: 800;
+      letter-spacing: -6px;
+      line-height: 1;
+      color: transparent;
+      background: linear-gradient(135deg, #00F0FF 0%, #6C63FF 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      margin-bottom: 24px;
+      animation: fadeIn 0.6s ease both;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #00F0FF;
+      margin-bottom: 16px;
+      animation: fadeIn 0.6s ease 0.1s both;
+    }
+    h1 {
+      font-size: clamp(20px, 4vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+      animation: fadeIn 0.6s ease 0.2s both;
+    }
+    p {
+      font-size: 16px;
+      color: #A0AEC0;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      animation: fadeIn 0.6s ease 0.3s both;
+    }
+    .actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeIn 0.6s ease 0.4s both;
+    }
+    .btn-home {
+      padding: 14px 32px;
+      background: #00F0FF;
+      color: #0A0A0F;
+      border: none;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-home:hover {
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.5);
+      transform: translateY(-2px);
+    }
+    .btn-contact {
+      padding: 14px 32px;
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-contact:hover {
+      border-color: #00F0FF;
+      color: #00F0FF;
+    }
+    .logo {
+      position: absolute;
+      top: 28px;
+      left: 40px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #FFFFFF;
+      z-index: 1;
+    }
+    .logo span { color: #00F0FF; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 480px) {
+      .logo { left: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="/" class="logo">EDGE-X <span>.AI</span></a>
+
+  <div class="content">
+    <div class="eyebrow">Error</div>
+    <div class="code">404</div>
+    <h1>This page doesn't exist at the edge.</h1>
+    <p>The URL you're looking for isn't here. It may have moved, or you may have followed a stale link. Every piece of intelligence lives at <a href="/" style="color:#00F0FF; text-decoration:none;">edge-x.ai</a>.</p>
+    <div class="actions">
+      <a href="/" class="btn-home">Back to Home</a>
+      <a href="/#contact" class="btn-contact">Contact Us</a>
+    </div>
+  </div>
+</body>
+</html>

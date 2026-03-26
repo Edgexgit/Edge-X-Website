@@ -1,0 +1,65 @@
+# Edge-X.ai — Netlify Configuration
+# Handles: build settings, security headers, caching, redirects, form processing
+
+[build]
+  publish = "."
+  command = ""  # Static site — no build step needed
+
+# ─── REDIRECTS ────────────────────────────────────────────────────────────────
+# Force www → non-www (canonical)
+[[redirects]]
+  from = "https://www.edge-x.ai/*"
+  to   = "https://edge-x.ai/:splat"
+  status = 301
+  force  = true
+
+# Soft 404 fallback (SPA-style)
+[[redirects]]
+  from   = "/*"
+  to     = "/404.html"
+  status = 404
+
+# ─── SECURITY + PERFORMANCE HEADERS ──────────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Security
+    X-Frame-Options             = "DENY"
+    X-XSS-Protection            = "1; mode=block"
+    X-Content-Type-Options      = "nosniff"
+    Referrer-Policy             = "strict-origin-when-cross-origin"
+    Permissions-Policy          = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security   = "max-age=63072000; includeSubDomains; preload"
+    Content-Security-Policy     = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formspree.io; frame-ancestors 'none';"
+
+    # Performance
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+# Long cache for static assets
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/manifest.json"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Content-Type  = "application/manifest+json"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type  = "application/xml"
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# ─── FORM HANDLING ────────────────────────────────────────────────────────────
+# Netlify auto-detects the `data-netlify="true"` form attribute.
+# Submissions arrive in Netlify dashboard → Forms → "contact".
+# To forward to email: Dashboard → Forms → Notifications → Email notification.
+# Spam filter: honeypot field (bot-field) is already in the HTML form.
