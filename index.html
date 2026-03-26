@@ -1,1449 +1,789 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Edge-X.ai builds deep R&D in edge analytics, federated machine learning, and AI for heavy industry, defense, and B2B SaaS. We build IP — not products.">
-    <meta name="keywords" content="edge AI, federated machine learning, edge analytics, industrial AI, defense AI, robot-to-robot communication, AI R&D, edge computing">
-    <meta name="author" content="Ash Agarwal, Saikat Prabhakar">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0A0A0F">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://edge-x.ai/">
-    <meta property="og:title" content="Edge-X.ai | Intelligence at the Edge">
-    <meta property="og:description" content="Deep R&D in edge analytics, federated machine learning, and AI. We build IP — patents, frameworks, architectures — for data-sovereign environments.">
-    <meta property="og:image" content="https://edge-x.ai/og-image.png">
-    <meta property="og:site_name" content="Edge-X.ai">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://edge-x.ai/">
-    <meta name="twitter:title" content="Edge-X.ai | Intelligence at the Edge">
-    <meta name="twitter:description" content="Deep R&D in edge analytics, federated machine learning, and AI. We build IP for data-sovereign environments.">
-    <meta name="twitter:image" content="https://edge-x.ai/og-image.png">
-
-    <!-- Canonical -->
-    <link rel="canonical" href="https://edge-x.ai/">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.svg">
-    <link rel="apple-touch-icon" href="/favicon.svg">
-    <link rel="manifest" href="/manifest.json">
-
-    <title>Edge-X.ai | Intelligence at the Edge</title>
-
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800&display=swap" rel="stylesheet">
-
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Edge-X.ai",
-      "url": "https://edge-x.ai",
-      "logo": "https://edge-x.ai/favicon.svg",
-      "description": "Deep R&D in edge analytics, federated machine learning, and AI systems for heavy industry, defense, and B2B SaaS.",
-      "founders": [
-        { "@type": "Person", "name": "Ash Agarwal" },
-        { "@type": "Person", "name": "Saikat Prabhakar" }
-      ],
-      "foundingDate": "2026",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "email": "hello@edge-x.ai",
-        "contactType": "business inquiries"
-      },
-      "sameAs": [
-        "https://linkedin.com/company/edge-x-ai"
-      ]
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edge-X.ai | Ship AI in 90 Days — Not 18 Months</title>
+  <meta name="description" content="Edge-X.ai is a specialist AI R&D partner for B2B SaaS companies, resource industries, and defense. We prototype, build, and ship production AI in 90 days — without adding headcount.">
+  <meta name="keywords" content="AI R&D, edge AI, federated machine learning, B2B SaaS AI, mining AI, defense AI, robotics AI, AI prototype">
+  <link rel="canonical" href="https://edge-x.ai/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://edge-x.ai/">
+  <meta property="og:title" content="Edge-X.ai — Ship AI in 90 Days">
+  <meta property="og:description" content="Specialist AI R&D for B2B SaaS, resource industries, and defense. Prototype to production in 90 days.">
+  <meta property="og:image" content="https://edge-x.ai/og-image.png">
+  <meta property="og:site_name" content="Edge-X.ai">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Edge-X.ai — Ship AI in 90 Days">
+  <meta name="twitter:description" content="Specialist AI R&D for B2B SaaS, resource industries, and defense.">
+  <meta name="twitter:image" content="https://edge-x.ai/og-image.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0A0A0F">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Edge-X.ai","url":"https://edge-x.ai","logo":"https://edge-x.ai/favicon.svg","description":"Specialist AI R&D partner for B2B SaaS companies, resource industries, and defense.","contactPoint":{"@type":"ContactPoint","email":"hello@edge-x.ai","contactType":"Business Inquiry"},"sameAs":["https://linkedin.com/company/edge-x-ai"]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#0A0A0F;color:#fff;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit;cursor:pointer;border:none;background:none}
+    :root{
+      --c:#00F0FF;--cd:rgba(0,240,255,.10);--cg:rgba(0,240,255,.35);
+      --pu:#6C63FF;--d:#0A0A0F;--d2:#0D1117;--d3:#111827;
+      --b:rgba(255,255,255,.07);--bh:rgba(0,240,255,.35);
+      --mu:#8892A4;--di:#4A5568;--r:6px;--mx:1320px
     }
-    </script>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0A0A0F;
-            color: #FFFFFF;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* UTILITY CLASSES */
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 40px;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 0 24px;
-            }
-        }
-
-        .section {
-            padding: 120px 0;
-        }
-
-        @media (max-width: 768px) {
-            .section {
-                padding: 80px 0;
-            }
-        }
-
-        .eyebrow {
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: #00F0FF;
-            margin-bottom: 24px;
-        }
-
-        .h1 {
-            font-size: clamp(48px, 8vw, 96px);
-            font-weight: 700;
-            letter-spacing: -2px;
-            line-height: 1.1;
-            margin-bottom: 24px;
-        }
-
-        .h2 {
-            font-size: clamp(36px, 5vw, 56px);
-            font-weight: 700;
-            letter-spacing: -1px;
-            line-height: 1.2;
-            margin-bottom: 40px;
-        }
-
-        .h3 {
-            font-size: 24px;
-            font-weight: 600;
-            letter-spacing: -0.5px;
-            margin-bottom: 16px;
-        }
-
-        .text-muted {
-            color: #A0AEC0;
-        }
-
-        .text-secondary {
-            color: #4A5568;
-        }
-
-        .accent-cyan {
-            color: #00F0FF;
-        }
-
-        .accent-purple {
-            color: #6C63FF;
-        }
-
-        .glow-cyan {
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
-        }
-
-        button, a.cta {
-            transition: all 0.3s ease;
-        }
-
-        /* NAVIGATION */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            padding: 20px 0;
-            background: rgba(10, 10, 15, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(30, 30, 46, 0.5);
-            transition: background 0.3s ease;
-        }
-
-        nav.scrolled {
-            background: rgba(10, 10, 15, 0.95);
-            border-bottom: 1px solid rgba(30, 30, 46, 0.8);
-        }
-
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 40px;
-        }
-
-        .nav-logo {
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .nav-logo .cyan {
-            color: #00F0FF;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 40px;
-            align-items: center;
-            list-style: none;
-        }
-
-        @media (max-width: 1024px) {
-            .nav-links {
-                gap: 24px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .nav-content {
-                padding: 0 24px;
-            }
-        }
-
-        .nav-links a {
-            font-size: 14px;
-            font-weight: 500;
-            text-decoration: none;
-            color: #FFFFFF;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: #00F0FF;
-        }
-
-        .nav-cta {
-            padding: 10px 20px;
-            border: 1px solid #00F0FF;
-            border-radius: 4px;
-            background: transparent;
-            color: #00F0FF;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            white-space: nowrap;
-        }
-
-        .nav-cta:hover {
-            background: rgba(0, 240, 255, 0.1);
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
-        }
-
-        /* HAMBURGER MENU */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            padding: 4px;
-            background: none;
-            border: none;
-            outline: none;
-        }
-
-        .hamburger span {
-            width: 24px;
-            height: 2px;
-            background: #FFFFFF;
-            border-radius: 2px;
-            transition: all 0.3s ease;
-            display: block;
-        }
-
-        .hamburger.active span:nth-child(1) {
-            transform: translateY(7px) rotate(45deg);
-        }
-
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.active span:nth-child(3) {
-            transform: translateY(-7px) rotate(-45deg);
-        }
-
-        @media (max-width: 768px) {
-            .hamburger {
-                display: flex;
-            }
-        }
-
-        .mobile-menu {
-            display: none;
-            position: fixed;
-            top: 64px;
-            left: 0;
-            right: 0;
-            background: rgba(10, 10, 15, 0.98);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(30, 30, 46, 0.8);
-            padding: 24px;
-            z-index: 999;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .mobile-menu.open {
-            display: flex;
-        }
-
-        .mobile-menu a {
-            font-size: 18px;
-            font-weight: 500;
-            color: #FFFFFF;
-            text-decoration: none;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(30, 30, 46, 0.4);
-            transition: color 0.3s ease;
-        }
-
-        .mobile-menu a:last-child {
-            border-bottom: none;
-            color: #00F0FF;
-        }
-
-        .mobile-menu a:hover {
-            color: #00F0FF;
-        }
-
-        /* HERO SECTION */
-        .hero {
-            position: relative;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            overflow: hidden;
-            margin-top: 60px;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image:
-                radial-gradient(2px 2px at 20px 30px, #1E1E2E, rgba(30, 30, 46, 0)),
-                radial-gradient(2px 2px at 60px 70px, #1E1E2E, rgba(30, 30, 46, 0)),
-                radial-gradient(1px 1px at 50px 50px, #1E1E2E, rgba(30, 30, 46, 0)),
-                radial-gradient(1px 1px at 130px 80px, #1E1E2E, rgba(30, 30, 46, 0)),
-                radial-gradient(2px 2px at 90px 10px, #1E1E2E, rgba(30, 30, 46, 0));
-            background-repeat: repeat;
-            background-size: 200px 200px;
-            opacity: 0.3;
-            z-index: 0;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 900px;
-            padding: 0 40px;
-        }
-
-        @media (max-width: 768px) {
-            .hero-content {
-                padding: 0 24px;
-            }
-
-            .hero {
-                margin-top: 80px;
-                height: auto;
-                min-height: 100vh;
-                padding: 40px 0;
-            }
-        }
-
-        .hero .eyebrow {
-            animation: fadeInUp 0.8s ease 0.2s both;
-        }
-
-        .hero .h1 {
-            animation: fadeInUp 0.8s ease 0.4s both;
-        }
-
-        .hero-subtitle {
-            font-size: 18px;
-            color: #A0AEC0;
-            margin: 32px 0 48px 0;
-            line-height: 1.7;
-            animation: fadeInUp 0.8s ease 0.6s both;
-        }
-
-        .hero-ctas {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            margin-bottom: 80px;
-            flex-wrap: wrap;
-            animation: fadeInUp 0.8s ease 0.8s both;
-        }
-
-        @media (max-width: 768px) {
-            .hero-ctas {
-                flex-direction: column;
-                margin-bottom: 60px;
-            }
-        }
-
-        .btn-primary {
-            padding: 16px 40px;
-            background: #00F0FF;
-            color: #0A0A0F;
-            border: none;
-            border-radius: 4px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-primary:hover {
-            box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            padding: 16px 40px;
-            background: transparent;
-            color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 4px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .btn-secondary:hover {
-            border-color: #00F0FF;
-            color: #00F0FF;
-        }
-
-        .arrow {
-            width: 16px;
-            height: 16px;
-            display: inline-block;
-        }
-
-        .hero-stats {
-            background: rgba(13, 17, 23, 0.8);
-            border: 1px solid rgba(30, 30, 46, 0.5);
-            border-radius: 8px;
-            padding: 24px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 32px;
-            font-size: 13px;
-            color: #A0AEC0;
-            animation: fadeInUp 0.8s ease 1s both;
-        }
-
-        @media (max-width: 768px) {
-            .hero-stats {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-        }
-
-        .stat-label {
-            color: #00F0FF;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        /* SECTIONS */
-        .section-dark {
-            background: #0D1117;
-            border-top: 1px solid rgba(30, 30, 46, 0.5);
-            border-bottom: 1px solid rgba(30, 30, 46, 0.5);
-        }
-
-        /* THESIS SECTION */
-        .thesis-quote {
-            font-size: clamp(28px, 4vw, 48px);
-            font-weight: 600;
-            line-height: 1.3;
-            margin-bottom: 80px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.3s both;
-        }
-
-        .thesis-columns {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 60px;
-            margin-top: 80px;
-        }
-
-        .thesis-card {
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.5s both;
-        }
-
-        .thesis-card:nth-child(2) {
-            animation-delay: 0.6s;
-        }
-
-        .thesis-card:nth-child(3) {
-            animation-delay: 0.7s;
-        }
-
-        .thesis-icon {
-            width: 48px;
-            height: 48px;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-        }
-
-        .thesis-card h3 {
-            color: #00F0FF;
-            margin-bottom: 16px;
-        }
-
-        .thesis-card p {
-            font-size: 16px;
-            line-height: 1.7;
-            color: #A0AEC0;
-        }
-
-        /* CAPABILITIES SECTION */
-        .capability {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-            margin-bottom: 120px;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease both;
-        }
-
-        .capability.reverse {
-            grid-template-columns: 1fr 1fr;
-            direction: rtl;
-        }
-
-        .capability.reverse > * {
-            direction: ltr;
-        }
-
-        @media (max-width: 1024px) {
-            .capability {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .capability.reverse {
-                direction: ltr;
-            }
-
-            .capability.reverse > * {
-                direction: ltr;
-            }
-        }
-
-        .capability-content h3 {
-            color: #00F0FF;
-            margin-bottom: 20px;
-            font-size: 28px;
-        }
-
-        .capability-content p {
-            font-size: 16px;
-            line-height: 1.8;
-            color: #A0AEC0;
-            margin-bottom: 24px;
-        }
-
-        .capability-visual {
-            aspect-ratio: 1;
-            background: linear-gradient(135deg, rgba(0, 240, 255, 0.05) 0%, rgba(108, 99, 255, 0.05) 100%);
-            border: 1px solid rgba(30, 30, 46, 0.5);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 64px;
-            color: rgba(0, 240, 255, 0.3);
-        }
-
-        /* INDUSTRIES SECTION */
-        .industries-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-            margin-top: 60px;
-        }
-
-        .industry-card {
-            padding: 40px;
-            background: #0D1117;
-            border: 1px solid rgba(30, 30, 46, 0.5);
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease both;
-            cursor: pointer;
-        }
-
-        .industry-card:nth-child(1) { animation-delay: 0.2s; }
-        .industry-card:nth-child(2) { animation-delay: 0.3s; }
-        .industry-card:nth-child(3) { animation-delay: 0.4s; }
-        .industry-card:nth-child(4) { animation-delay: 0.5s; }
-        .industry-card:nth-child(5) { animation-delay: 0.6s; }
-        .industry-card:nth-child(6) { animation-delay: 0.7s; }
-
-        .industry-card:hover {
-            border-color: #00F0FF;
-            background: rgba(0, 240, 255, 0.05);
-            transform: translateY(-4px);
-        }
-
-        .industry-icon {
-            font-size: 36px;
-            margin-bottom: 16px;
-        }
-
-        .industry-card h3 {
-            font-size: 18px;
-            margin-bottom: 12px;
-            color: #FFFFFF;
-        }
-
-        .industry-card p {
-            font-size: 14px;
-            line-height: 1.6;
-            color: #A0AEC0;
-        }
-
-        /* TRACTION SECTION */
-        .traction-logos {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 60px;
-            margin: 60px 0;
-            flex-wrap: wrap;
-        }
-
-        @media (max-width: 768px) {
-            .traction-logos {
-                gap: 40px;
-            }
-        }
-
-        .logo-placeholder {
-            font-size: 14px;
-            font-weight: 600;
-            color: #6C63FF;
-            padding: 12px 24px;
-            border: 1px solid rgba(108, 99, 255, 0.3);
-            border-radius: 4px;
-            text-align: center;
-            min-width: 140px;
-        }
-
-        .traction-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 40px;
-            margin-top: 80px;
-        }
-
-        .stat-block {
-            text-align: center;
-            padding: 40px;
-            background: rgba(13, 17, 23, 0.8);
-            border: 1px solid rgba(30, 30, 46, 0.5);
-            border-radius: 8px;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease both;
-        }
-
-        .stat-block:nth-child(1) { animation-delay: 0.3s; }
-        .stat-block:nth-child(2) { animation-delay: 0.4s; }
-        .stat-block:nth-child(3) { animation-delay: 0.5s; }
-
-        .stat-block .number {
-            font-size: 32px;
-            font-weight: 700;
-            color: #00F0FF;
-            margin-bottom: 8px;
-        }
-
-        .stat-block p {
-            font-size: 14px;
-            color: #A0AEC0;
-        }
-
-        /* IP STRATEGY SECTION */
-        .ip-panels {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 40px;
-            margin-top: 80px;
-        }
-
-        .ip-panel {
-            padding: 60px 40px;
-            background: linear-gradient(135deg, rgba(0, 240, 255, 0.05) 0%, rgba(108, 99, 255, 0.05) 100%);
-            border: 1px solid rgba(30, 30, 46, 0.5);
-            border-radius: 8px;
-            text-align: center;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease both;
-        }
-
-        .ip-panel:nth-child(1) { animation-delay: 0.3s; }
-        .ip-panel:nth-child(2) { animation-delay: 0.4s; }
-        .ip-panel:nth-child(3) { animation-delay: 0.5s; }
-
-        .ip-panel h3 {
-            font-size: 24px;
-            color: #00F0FF;
-            margin-bottom: 20px;
-        }
-
-        .ip-panel p {
-            font-size: 15px;
-            line-height: 1.7;
-            color: #A0AEC0;
-        }
-
-        .ip-callout {
-            margin-top: 80px;
-            padding: 40px;
-            background: rgba(0, 240, 255, 0.08);
-            border: 1px solid rgba(0, 240, 255, 0.2);
-            border-radius: 8px;
-            text-align: center;
-            font-size: 18px;
-            font-weight: 600;
-            color: #00F0FF;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.6s both;
-        }
-
-        /* TEAM SECTION */
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 60px;
-            margin-top: 80px;
-        }
-
-        @media (max-width: 768px) {
-            .team-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .team-card {
-            background: #0D1117;
-            border: 1px solid rgba(30, 30, 46, 0.5);
-            border-radius: 8px;
-            padding: 60px 40px;
-            text-align: center;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease both;
-        }
-
-        .team-card:nth-child(1) { animation-delay: 0.3s; }
-        .team-card:nth-child(2) { animation-delay: 0.4s; }
-
-        .team-avatar {
-            width: 120px;
-            height: 120px;
-            background: linear-gradient(135deg, #6C63FF, #00F0FF);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 24px;
-            font-size: 48px;
-            font-weight: 700;
-            color: #0A0A0F;
-        }
-
-        .team-card h3 {
-            font-size: 20px;
-            color: #FFFFFF;
-            margin-bottom: 8px;
-        }
-
-        .team-role {
-            font-size: 13px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: #00F0FF;
-            margin-bottom: 24px;
-            font-weight: 600;
-        }
-
-        .team-card p {
-            font-size: 15px;
-            line-height: 1.7;
-            color: #A0AEC0;
-            margin-bottom: 16px;
-        }
-
-        .team-advisory {
-            margin-top: 60px;
-            padding: 40px;
-            background: rgba(13, 17, 23, 0.5);
-            border: 1px dashed rgba(30, 30, 46, 0.5);
-            border-radius: 8px;
-            text-align: center;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.5s both;
-        }
-
-        .team-advisory h4 {
-            font-size: 16px;
-            color: #00F0FF;
-            margin-bottom: 12px;
-            font-weight: 600;
-        }
-
-        .team-advisory p {
-            font-size: 14px;
-            color: #A0AEC0;
-        }
-
-        /* CTA SECTION */
-        .cta-section {
-            text-align: center;
-            padding: 120px 40px;
-            background: linear-gradient(135deg, rgba(0, 240, 255, 0.08) 0%, rgba(108, 99, 255, 0.08) 100%);
-            border-top: 1px solid rgba(30, 30, 46, 0.5);
-        }
-
-        @media (max-width: 768px) {
-            .cta-section {
-                padding: 80px 24px;
-            }
-        }
-
-        .cta-section h2 {
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.2s both;
-        }
-
-        .cta-section p {
-            font-size: 18px;
-            color: #A0AEC0;
-            margin-bottom: 48px;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.3s both;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 24px;
-            justify-content: center;
-            flex-wrap: wrap;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.4s both;
-        }
-
-        .cta-button {
-            padding: 16px 40px;
-            background: transparent;
-            color: #00F0FF;
-            border: 1px solid #00F0FF;
-            border-radius: 4px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .cta-button:hover {
-            background: #00F0FF;
-            color: #0A0A0F;
-            box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
-        }
-
-        /* FOOTER */
-        footer {
-            border-top: 1px solid rgba(30, 30, 46, 0.5);
-            padding: 60px 0;
-            text-align: center;
-            color: #4A5568;
-            font-size: 13px;
-        }
-
-        /* ANIMATIONS */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* INTERSECTION OBSERVER */
-        .fade-in-on-scroll {
-            opacity: 0;
-            animation: fadeInUp 0.8s ease forwards;
-        }
-    </style>
+    .wrap{max-width:var(--mx);margin:0 auto;padding:0 48px}
+    @media(max-width:768px){.wrap{padding:0 24px}}
+    .sec{padding:120px 0}
+    .sec-dk{background:var(--d2);border-top:1px solid var(--b);border-bottom:1px solid var(--b)}
+    .sec-alt{background:var(--d3);border-top:1px solid var(--b);border-bottom:1px solid var(--b)}
+    @media(max-width:768px){.sec{padding:80px 0}}
+    .ey{display:inline-block;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--c);margin-bottom:20px}
+    .ey::before{content:'// ';opacity:.4}
+    h1{font-size:clamp(40px,7vw,84px);font-weight:900;letter-spacing:-3px;line-height:1.05}
+    h2{font-size:clamp(28px,4.5vw,52px);font-weight:800;letter-spacing:-1.5px;line-height:1.15;margin-bottom:24px}
+    h3{font-size:clamp(17px,2.5vw,23px);font-weight:700;letter-spacing:-.5px;line-height:1.3;margin-bottom:12px}
+    .lead{font-size:clamp(15px,2vw,18px);color:var(--mu);line-height:1.8;max-width:600px}
+    .acc{color:var(--c)}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:var(--r);font-size:14px;font-weight:700;transition:all .22s;white-space:nowrap}
+    .btn-p{background:var(--c);color:#0A0A0F}
+    .btn-p:hover{box-shadow:0 0 36px var(--cg);transform:translateY(-2px)}
+    .btn-o{background:transparent;color:#fff;border:1px solid var(--b)}
+    .btn-o:hover{border-color:var(--c);color:var(--c)}
+
+    /* NAV */
+    #nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(10,10,15,.65);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+    #nav.scrolled{background:rgba(10,10,15,.96);border-bottom-color:var(--b)}
+    .ni{max-width:var(--mx);margin:0 auto;padding:0 48px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+    @media(max-width:768px){.ni{padding:0 24px}}
+    .nlogo{font-size:15px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;flex-shrink:0}
+    .nlogo span{color:var(--c)}
+    .nlinks{display:flex;align-items:center;gap:30px;list-style:none}
+    .nlinks a{font-size:13px;font-weight:500;color:var(--mu);transition:color .2s}
+    .nlinks a:hover{color:#fff}
+    .nact{display:flex;align-items:center;gap:16px;flex-shrink:0}
+    .ncta{padding:8px 20px;border:1px solid var(--bh);border-radius:var(--r);background:transparent;color:var(--c);font-size:13px;font-weight:700;transition:all .2s}
+    .ncta:hover{background:var(--cd);box-shadow:0 0 18px var(--cg)}
+    .hbg{display:none;flex-direction:column;gap:5px;padding:8px}
+    .hbg span{display:block;width:22px;height:2px;background:#fff;transition:all .3s;transform-origin:center}
+    .hbg.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hbg.open span:nth-child(2){opacity:0}
+    .hbg.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .mob{display:none;position:fixed;top:68px;left:0;right:0;bottom:0;background:rgba(10,10,15,.98);z-index:800;flex-direction:column;padding:40px 24px;gap:4px;overflow-y:auto}
+    .mob.open{display:flex}
+    .mob a{font-size:18px;font-weight:600;color:var(--mu);padding:14px 0;border-bottom:1px solid var(--b);transition:color .2s}
+    .mob a:hover{color:var(--c)}
+    .mob .mc{margin-top:24px;border-bottom:none}
+    @media(max-width:960px){.nlinks{display:none}.nact .ncta{display:none}.hbg{display:flex}}
+
+    /* HERO */
+    .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:140px 0 80px;overflow:hidden}
+    .hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(1px 1px at 50% 50%,rgba(0,240,255,.07) 0%,transparent 100%);background-size:44px 44px;animation:gp 9s ease-in-out infinite;z-index:0}
+    .hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 50%,transparent 0%,#0A0A0F 100%);z-index:0}
+    @keyframes gp{0%,100%{opacity:.3}50%{opacity:.6}}
+    .hblob{position:absolute;width:900px;height:450px;background:radial-gradient(ellipse,rgba(0,240,255,.05) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:0}
+    .hcont{position:relative;z-index:1;max-width:960px;padding:0 24px}
+    .hbadge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border:1px solid rgba(0,240,255,.22);border-radius:100px;background:rgba(0,240,255,.05);font-size:12px;font-weight:600;color:var(--c);letter-spacing:.5px;margin-bottom:32px;animation:fu .7s ease .1s both}
+    .dot{width:6px;height:6px;border-radius:50%;background:var(--c);animation:blink 2s ease-in-out infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+    .hero h1{margin-bottom:28px;animation:fu .7s ease .2s both}
+    .hero h1 em{font-style:normal;color:var(--c)}
+    .hsub{font-size:clamp(15px,2vw,19px);color:var(--mu);line-height:1.75;max-width:660px;margin:0 auto 44px;animation:fu .7s ease .3s both}
+    .hctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:72px;animation:fu .7s ease .4s both}
+    .hproof{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;max-width:760px;margin:0 auto;background:var(--b);border:1px solid var(--b);border-radius:10px;overflow:hidden;animation:fu .7s ease .5s both}
+    .pi{background:rgba(13,17,23,.9);padding:24px;text-align:center}
+    .pn{font-size:28px;font-weight:800;color:var(--c);letter-spacing:-1px;line-height:1;margin-bottom:6px}
+    .pl{font-size:12px;color:var(--mu);line-height:1.4}
+    @media(max-width:560px){.hproof{grid-template-columns:1fr}}
+    @keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+    /* TRUST */
+    .tbar{padding:26px 0;border-top:1px solid var(--b);border-bottom:1px solid var(--b);background:var(--d2)}
+    .tin{display:flex;align-items:center;justify-content:center;gap:44px;flex-wrap:wrap}
+    .tlbl{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--di);flex-shrink:0}
+    .titems{display:flex;align-items:center;gap:32px;flex-wrap:wrap;justify-content:center}
+    .titem{font-size:13.5px;font-weight:700;color:rgba(255,255,255,.28);letter-spacing:.5px;transition:color .2s}
+    .titem:hover{color:rgba(255,255,255,.6)}
+
+    /* PROBLEM */
+    .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    @media(max-width:900px){.pgrid{grid-template-columns:1fr;gap:48px}}
+    .pstmt{font-size:clamp(20px,3vw,32px);font-weight:700;letter-spacing:-1px;line-height:1.3}
+    .pstmt strong{color:var(--c)}
+    .pcards{display:flex;flex-direction:column;gap:12px}
+    .pcard{padding:20px 24px;background:var(--d2);border:1px solid var(--b);border-left:3px solid transparent;border-radius:var(--r);transition:border-color .2s}
+    .pcard:hover{border-left-color:var(--c)}
+    .pcard h4{font-size:14px;font-weight:700;margin-bottom:6px}
+    .pcard p{font-size:13px;color:var(--mu);line-height:1.6}
+
+    /* SERVICES */
+    .sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--b);border:1px solid var(--b);border-radius:10px;overflow:hidden;margin-top:60px}
+    @media(max-width:768px){.sgrid{grid-template-columns:1fr}}
+    .scard{background:var(--d);padding:38px;transition:background .2s}
+    .scard:hover{background:var(--d2)}
+    .sico{width:44px;height:44px;border-radius:10px;background:var(--cd);border:1px solid rgba(0,240,255,.18);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+    .sico svg{width:19px;height:19px;stroke:var(--c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .scard h3{color:#fff;margin-bottom:11px;font-size:18px}
+    .scard p{font-size:13.5px;color:var(--mu);line-height:1.75;margin-bottom:16px}
+    .scard ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+    .scard ul li{font-size:12.5px;color:var(--mu);display:flex;align-items:flex-start;gap:8px}
+    .scard ul li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--c);margin-top:8px;flex-shrink:0}
+
+    /* HOW IT WORKS */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:72px;position:relative}
+    .steps::before{content:'';position:absolute;top:40px;left:calc(16.67% + 24px);right:calc(16.67% + 24px);height:1px;background:linear-gradient(90deg,var(--c),var(--pu));opacity:.22}
+    @media(max-width:768px){.steps{grid-template-columns:1fr}.steps::before{display:none}}
+    .step{text-align:center;padding:0 14px}
+    .snum{width:80px;height:80px;border-radius:50%;background:var(--d2);border:1px solid var(--bh);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:24px;font-weight:900;color:var(--c);position:relative;z-index:1}
+    .step h3{font-size:18px;margin-bottom:11px}
+    .step p{font-size:13.5px;color:var(--mu);line-height:1.7}
+    .tnote{margin-top:52px;padding:24px 38px;background:var(--cd);border:1px solid rgba(0,240,255,.18);border-radius:var(--r);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+    .tnote p{font-size:16px;font-weight:700}
+    .tnote span{color:var(--c)}
+    @media(max-width:600px){.tnote{flex-direction:column;text-align:center;padding:24px}}
+
+    /* INDUSTRIES */
+    .itabs{display:flex;gap:8px;margin-bottom:36px;flex-wrap:wrap}
+    .tb{padding:8px 17px;border:1px solid var(--b);border-radius:100px;font-size:12.5px;font-weight:600;color:var(--mu);background:transparent;cursor:pointer;transition:all .2s}
+    .tb.active,.tb:hover{border-color:var(--c);color:var(--c);background:var(--cd)}
+    .ipanel{display:none}
+    .ipanel.active{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+    @media(max-width:768px){.ipanel.active{grid-template-columns:1fr}}
+    .ileft h3{font-size:clamp(19px,3vw,28px);margin-bottom:16px;font-weight:800;letter-spacing:-.5px}
+    .ileft p{font-size:14.5px;color:var(--mu);line-height:1.75;margin-bottom:26px}
+    .iouts{display:flex;flex-direction:column;gap:10px}
+    .iout{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:var(--d2);border:1px solid var(--b);border-radius:var(--r)}
+    .iico{width:32px;height:32px;flex-shrink:0;border-radius:8px;background:var(--cd);display:flex;align-items:center;justify-content:center;font-size:14px}
+    .iotext strong{display:block;font-size:13px;font-weight:700;margin-bottom:2px}
+    .iotext span{font-size:12px;color:var(--mu)}
+    .uccards{display:flex;flex-direction:column;gap:13px}
+    .uccard{padding:20px;background:var(--d2);border:1px solid var(--b);border-radius:var(--r);transition:border-color .2s}
+    .uccard:hover{border-color:var(--bh)}
+    .uctag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--c);background:var(--cd);padding:3px 10px;border-radius:100px;margin-bottom:9px}
+    .uccard h4{font-size:14px;font-weight:700;margin-bottom:6px}
+    .uccard p{font-size:12.5px;color:var(--mu);line-height:1.6}
+
+    /* WHY */
+    .ctbl{margin-top:60px;border:1px solid var(--b);border-radius:10px;overflow:hidden}
+    .ch2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;background:var(--d2);border-bottom:1px solid var(--b)}
+    .cr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;border-bottom:1px solid var(--b);transition:background .2s}
+    .cr:last-child{border-bottom:none}
+    .cr:hover{background:rgba(255,255,255,.015)}
+    .ch,.cc{padding:14px 17px;font-size:12.5px}
+    .ch{font-weight:700;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+    .ch.ex{color:var(--c)}
+    .cc{color:var(--mu)}
+    .cc.ex{font-weight:700;color:#fff;background:rgba(0,240,255,.03)}
+    .y{color:#22c55e;font-weight:700}.n{color:var(--di)}.pa{color:#f59e0b}
+    @media(max-width:900px){.ch2,.cr{grid-template-columns:1.5fr 1fr 1fr}.ch:nth-child(n+4),.cc:nth-child(n+4){display:none}}
+    @media(max-width:560px){.ch2,.cr{grid-template-columns:1fr 1fr}.ch:nth-child(n+3),.cc:nth-child(n+3){display:none}}
+
+    /* TEAM */
+    .egrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px}
+    @media(max-width:900px){.egrid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:480px){.egrid{grid-template-columns:1fr}}
+    .ecard{padding:28px 24px;background:var(--d);border:1px solid var(--b);border-radius:var(--r);text-align:center;transition:border-color .2s,transform .2s}
+    .ecard:hover{border-color:var(--bh);transform:translateY(-4px)}
+    .enum{font-size:40px;font-weight:900;color:var(--c);letter-spacing:-2px;line-height:1;margin-bottom:8px}
+    .ecard h4{font-size:13px;font-weight:700;margin-bottom:7px}
+    .ecard p{font-size:12px;color:var(--mu);line-height:1.6}
+    .tbio{margin-top:60px;padding:48px;background:var(--d2);border:1px solid var(--b);border-radius:10px;display:grid;grid-template-columns:1fr 2fr;gap:60px;align-items:center}
+    @media(max-width:768px){.tbio{grid-template-columns:1fr;gap:24px;padding:26px}}
+    .tyrs{font-size:clamp(52px,9vw,92px);font-weight:900;color:var(--c);letter-spacing:-4px;line-height:1;margin-bottom:6px}
+    .tyrsl{font-size:14px;font-weight:700;color:var(--mu)}
+    .tbt h3{font-size:21px;margin-bottom:13px}
+    .tbt p{font-size:14px;color:var(--mu);line-height:1.75;margin-bottom:13px}
+    .doms{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+    .dtag{padding:4px 12px;border:1px solid var(--b);border-radius:100px;font-size:11.5px;font-weight:600;color:var(--mu)}
+
+    /* IP */
+    .ipgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+    @media(max-width:768px){.ipgrid{grid-template-columns:1fr}}
+    .ipcard{padding:30px 26px;border:1px solid var(--b);border-radius:var(--r);transition:border-color .2s,background .2s}
+    .ipcard:hover{border-color:var(--bh);background:var(--d2)}
+    .ipbadge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 11px;border-radius:100px;margin-bottom:14px}
+    .pat{background:rgba(0,240,255,.1);color:var(--c)}
+    .frm{background:rgba(108,99,255,.1);color:var(--pu)}
+    .pro{background:rgba(34,197,94,.1);color:#22c55e}
+    .ipcard h3{font-size:16.5px;font-weight:700;margin-bottom:9px}
+    .ipcard p{font-size:13px;color:var(--mu);line-height:1.65}
+    .ipst{margin-top:16px;font-size:11px;font-weight:600;color:var(--di)}
+
+    /* ENGAGEMENTS */
+    .engrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+    @media(max-width:900px){.engrid{grid-template-columns:1fr}}
+    .encard{padding:34px 30px;border:1px solid var(--b);border-radius:var(--r);transition:all .22s;position:relative}
+    .encard.feat{border-color:rgba(0,240,255,.38);background:linear-gradient(160deg,rgba(0,240,255,.04) 0%,transparent 60%)}
+    .encard:hover{border-color:var(--bh);transform:translateY(-4px)}
+    .fbadge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--c);color:#0A0A0F;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:3px 14px;border-radius:100px}
+    .etype{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--c);margin-bottom:9px}
+    .encard h3{font-size:20px;font-weight:800;margin-bottom:5px}
+    .etl{font-size:12.5px;color:var(--mu);margin-bottom:20px}
+    .encard p{font-size:13.5px;color:var(--mu);line-height:1.7;margin-bottom:20px}
+    .enlist{list-style:none;display:flex;flex-direction:column;gap:8px}
+    .enlist li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--mu)}
+    .enlist li::before{content:'→';color:var(--c);flex-shrink:0;font-size:11.5px;margin-top:2px}
+
+    /* FAQ */
+    .flist{max-width:780px;margin:60px auto 0;display:flex;flex-direction:column;gap:2px;border:1px solid var(--b);border-radius:10px;overflow:hidden}
+    .fi{background:var(--d2)}
+    .fq{width:100%;text-align:left;padding:19px 25px;font-size:15px;font-weight:600;color:#fff;background:none;border:none;border-bottom:1px solid var(--b);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:background .2s}
+    .fq:hover{background:rgba(255,255,255,.02)}
+    .fq.open{color:var(--c)}
+    .fico{width:20px;height:20px;flex-shrink:0;border-radius:50%;border:1px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:13px;transition:transform .3s,border-color .2s}
+    .fq.open .fico{transform:rotate(45deg);border-color:var(--c);color:var(--c)}
+    .fa{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s;padding:0 25px}
+    .fa.open{max-height:400px;padding:0 25px 20px}
+    .fa p{font-size:14px;color:var(--mu);line-height:1.75}
+    .fi:last-child .fq{border-bottom:none}
+    .fi:last-child .fq.open{border-bottom:1px solid var(--b)}
+
+    /* CTA */
+    .fcta{padding:130px 0;text-align:center;position:relative;overflow:hidden}
+    .fcta::before{content:'';position:absolute;bottom:-200px;left:50%;transform:translateX(-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(0,240,255,.06) 0%,transparent 70%);pointer-events:none}
+    .fcta h2{font-size:clamp(30px,5vw,58px);max-width:660px;margin:0 auto 22px}
+    .fcta > .wrap > p{font-size:17px;color:var(--mu);max-width:480px;margin:0 auto 44px}
+    .cform{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:13px;text-align:left}
+    .frow{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    @media(max-width:520px){.frow{grid-template-columns:1fr}}
+    .fg{display:flex;flex-direction:column;gap:5px}
+    .fg label{font-size:11px;font-weight:700;color:var(--mu);letter-spacing:.5px}
+    .fg input,.fg select,.fg textarea{background:var(--d2);border:1px solid var(--b);border-radius:var(--r);padding:11px 14px;font-size:13.5px;font-family:inherit;color:#fff;transition:border-color .2s;outline:none}
+    .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--bh)}
+    .fg textarea{resize:vertical;min-height:96px}
+    .fg select option{background:#1a1a2e}
+    .bof{display:none!important}
+    .fsub{width:100%;padding:15px;background:var(--c);color:#0A0A0F;border:none;border-radius:var(--r);font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;transition:all .22s;margin-top:6px}
+    .fsub:hover{box-shadow:0 0 40px var(--cg);transform:translateY(-2px)}
+    .falt{text-align:center;margin-top:20px;font-size:12.5px;color:var(--di)}
+    .falt a{color:var(--c)}
+
+    /* FOOTER */
+    footer{padding:40px 0;border-top:1px solid var(--b);background:var(--d2)}
+    .ftin{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+    .ftl{display:flex;flex-direction:column;gap:5px}
+    .ftlogo{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    .ftlogo span{color:var(--c)}
+    .ftcopy{font-size:11.5px;color:var(--di)}
+    .ftlinks{display:flex;gap:22px;flex-wrap:wrap}
+    .ftlinks a{font-size:12.5px;color:var(--di);transition:color .2s}
+    .ftlinks a:hover{color:#fff}
+
+    /* REVEAL */
+    .rv{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+    .rv.vis{opacity:1;transform:none}
+    .skip{position:absolute;top:-40px;left:0;background:var(--c);color:#0A0A0F;padding:8px 16px;font-size:13px;font-weight:700;z-index:9999;transition:top .2s}
+    .skip:focus{top:0}
+  </style>
 </head>
 <body>
-    <a href="#main" style="position:absolute;top:-40px;left:0;padding:8px;background:#00F0FF;color:#0A0A0F;font-weight:600;z-index:9999;transition:top 0.3s;" onfocus="this.style.top='0'" onblur="this.style.top='-40px'">Skip to main content</a>
-    <!-- NAVIGATION -->
-    <nav id="navbar">
-        <div class="nav-content">
-            <div class="nav-logo">EDGE<span class="cyan">-X</span><br>.AI</div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#capabilities">Capabilities</a></li>
-                <li><a href="#industries">Industries</a></li>
-                <li><a href="#ip-strategy">IP Strategy</a></li>
-                <li><a href="#team">Team</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="nav-cta" onclick="scrollToContact()">Start a Conversation</button>
-        </div>
+<a href="#main" class="skip">Skip to main content</a>
 
-        <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </nav>
-
-    <!-- MOBILE MENU -->
-    <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
-        <a href="#thesis" onclick="closeMobileMenu()">Thesis</a>
-        <a href="#capabilities" onclick="closeMobileMenu()">Capabilities</a>
-        <a href="#industries" onclick="closeMobileMenu()">Industries</a>
-        <a href="#ip-strategy" onclick="closeMobileMenu()">IP Strategy</a>
-        <a href="#team" onclick="closeMobileMenu()">Team</a>
-        <a href="#contact" onclick="closeMobileMenu()">Start a Conversation →</a>
+<!-- NAV -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="ni">
+    <a href="/" class="nlogo">EDGE-X <span>.AI</span></a>
+    <ul class="nlinks" role="list">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#why-edge-x">Why Us</a></li>
+      <li><a href="#ip">IP &amp; Research</a></li>
+      <li><a href="#engagements">Engagements</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nact">
+      <a href="#contact" class="ncta">Start a Project</a>
+      <button class="hbg" id="hbg" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
+  </div>
+</nav>
+<div class="mob" id="mob">
+  <a href="#services" onclick="cM()">Services</a>
+  <a href="#how-it-works" onclick="cM()">How It Works</a>
+  <a href="#industries" onclick="cM()">Industries</a>
+  <a href="#why-edge-x" onclick="cM()">Why Us</a>
+  <a href="#ip" onclick="cM()">IP &amp; Research</a>
+  <a href="#engagements" onclick="cM()">Engagements</a>
+  <a href="#faq" onclick="cM()">FAQ</a>
+  <a href="#contact" class="mc" onclick="cM()"><span style="display:block;padding:14px;background:var(--c);color:#0A0A0F;font-weight:800;border-radius:6px;text-align:center">Start a Project</span></a>
+</div>
 
-    <!-- HERO SECTION -->
-    <section class="hero" role="main">
-    <main id="main">
-        <div class="hero-content">
-            <div class="eyebrow">Deep R&D • Edge Analytics • Federated ML</div>
-            <h1 class="h1">Intelligence at the edge.</h1>
-            <p class="hero-subtitle">We build the AI that can't leave the building. Patents, frameworks, and architectures for environments where data sovereignty is non-negotiable.</p>
+<main id="main">
 
-            <div class="hero-ctas">
-                <button class="btn-primary" onclick="scrollToSection('capabilities')">View Our Capabilities</button>
-                <button class="btn-secondary" onclick="downloadThesis()">
-                    Read the Thesis
-                    <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M3 8h10M9 4l4 4-4 4"/>
-                    </svg>
-                </button>
+<!-- HERO -->
+<section class="hero">
+  <div class="hblob" aria-hidden="true"></div>
+  <div class="hcont">
+    <div class="hbadge"><span class="dot"></span>Now accepting new engagements — Q2 2026</div>
+    <h1>Your product should<br>already have <em>AI.</em></h1>
+    <p class="hsub">Edge-X.ai is the R&amp;D team B2B SaaS companies, resource industries, and defense programs deploy when AI can't wait. We prototype, engineer, and ship — in 90 days, not 18 months.</p>
+    <div class="hctas">
+      <a href="#contact" class="btn btn-p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Get a Prototype in 90 Days</a>
+      <a href="#how-it-works" class="btn btn-o">See How It Works</a>
+    </div>
+    <div class="hproof">
+      <div class="pi"><div class="pn">90</div><div class="pl">Days from brief<br>to working prototype</div></div>
+      <div class="pi"><div class="pn">100+</div><div class="pl">Years combined AI,<br>IoT &amp; GTM experience</div></div>
+      <div class="pi"><div class="pn">4+</div><div class="pl">Patents in active<br>development</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="tbar">
+  <div class="wrap">
+    <div class="tin">
+      <span class="tlbl">Trusted by</span>
+      <div class="titems">
+        <span class="titem">SymX.AI</span>
+        <span class="titem">Mining &amp; Resources</span>
+        <span class="titem">Industrial IoT</span>
+        <span class="titem">Autonomous Systems</span>
+        <span class="titem">Defense Programs</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="sec" id="problem">
+  <div class="wrap">
+    <div class="pgrid">
+      <div class="rv">
+        <span class="ey">The reality</span>
+        <h2 class="pstmt">Your competitors are shipping AI features.<br><strong>You're still in planning.</strong></h2>
+        <p class="lead" style="margin-top:22px">Building an in-house AI team takes 12–18 months and $2M+ in fully-loaded headcount. Big consulting firms charge the same — for strategy decks, not shipped code. There's a better path.</p>
+      </div>
+      <div class="pcards rv">
+        <div class="pcard"><h4>You can't hire fast enough</h4><p>Senior ML engineers take 6+ months to recruit. The best join FAANG. Your roadmap can't wait for a talent search.</p></div>
+        <div class="pcard"><h4>Your data never leaves the building</h4><p>SaaS AI vendors require uploading your customers' data. In mining, defense, and industrial settings, that's non-negotiable.</p></div>
+        <div class="pcard"><h4>AI projects fail at integration</h4><p>80% of enterprise AI pilots never reach production. The gap isn't the model — it's the last mile: your stack, workflow, your customers.</p></div>
+        <div class="pcard"><h4>You need results, not research</h4><p>Consultants write whitepapers. We ship working systems. Every engagement ends with code you own, not slides you shelve.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec sec-dk" id="services">
+  <div class="wrap">
+    <span class="ey">Services</span>
+    <h2>Four capabilities.<br>One team.</h2>
+    <p class="lead">We don't sell retainers. We deliver outcomes — working AI embedded into your product, your pipeline, and your operations.</p>
+    <div class="sgrid rv">
+      <div class="scard">
+        <div class="sico"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3>Edge Analytics &amp; On-Device AI</h3>
+        <p>AI that runs on the device — not the cloud. Sub-100ms inference at mines, rigs, vehicles, sensors, and air-gapped systems. Zero latency. Zero cloud dependency.</p>
+        <ul>
+          <li>TinyML and embedded model optimization</li>
+          <li>Real-time anomaly detection on sensor streams</li>
+          <li>On-device computer vision and NLP</li>
+          <li>Hardware-agnostic: NVIDIA Jetson, Coral, custom SoC</li>
+          <li>Offline-first architecture for remote operations</li>
+        </ul>
+      </div>
+      <div class="scard">
+        <div class="sico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+        <h3>Federated Machine Learning</h3>
+        <p>Train models across distributed sites — factories, mines, vehicles — without a single byte of raw data leaving the source. Privacy by architecture, not policy.</p>
+        <ul>
+          <li>FedAvg and differential privacy implementation</li>
+          <li>Cross-silo and cross-device federation</li>
+          <li>GDPR, HIPAA, data-residency compliant by design</li>
+          <li>Secure aggregation protocols</li>
+          <li>Performance monitoring in distributed environments</li>
+        </ul>
+      </div>
+      <div class="scard">
+        <div class="sico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>AI Integration for B2B SaaS</h3>
+        <p>Intelligence embedded into your product — deeply, not as a wrapper. AI that makes your core product 10× more powerful, increases ACV, and reduces churn.</p>
+        <ul>
+          <li>AI feature design and rapid prototyping</li>
+          <li>Model fine-tuning on your proprietary data</li>
+          <li>API-first architecture for seamless integration</li>
+          <li>Customer-facing AI in your UI and stack</li>
+          <li>GTM support: positioning, pricing, launch playbook</li>
+        </ul>
+      </div>
+      <div class="scard">
+        <div class="sico"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3>R2R Communication &amp; Autonomous Systems</h3>
+        <p>Proprietary robot-to-robot intelligence protocols for industrial fleets and autonomous swarms. Decentralized coordination without a central controller.</p>
+        <ul>
+          <li>Decentralized multi-agent coordination</li>
+          <li>Shared inference and emergent behavior design</li>
+          <li>Low-latency mesh communication protocols</li>
+          <li>Industrial fleet management AI</li>
+          <li>Swarm architecture for defense and logistics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec" id="how-it-works">
+  <div class="wrap">
+    <span class="ey">Process</span>
+    <h2>From brief to production.<br>Three steps.</h2>
+    <p class="lead">Every engagement produces working software — not research — at every milestone.</p>
+    <div class="steps rv">
+      <div class="step"><div class="snum">01</div><h3>Diagnose</h3><p>2-week deep-dive into your stack, data, and customers' unmet needs. We map exactly where AI creates leverage. You get a written technical brief and 90-day build plan before we sign anything.</p></div>
+      <div class="step"><div class="snum">02</div><h3>Build</h3><p>Rapid iteration in 2-week sprints. Working demos at every sprint boundary. No black-box R&amp;D — you see the model, code, and benchmark results in real time. We build on your infrastructure.</p></div>
+      <div class="step"><div class="snum">03</div><h3>Deploy &amp; Own</h3><p>Production deployment with your team fully in the loop. Comprehensive documentation, knowledge transfer, and optional ongoing optimization. Everything we build is yours — always.</p></div>
+    </div>
+    <div class="tnote rv">
+      <p>Diagnostic to working prototype in <span>90 days.</span> Full production deployment in <span>6 months.</span></p>
+      <a href="#contact" class="btn btn-p">Start the Diagnostic</a>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="sec sec-alt" id="industries">
+  <div class="wrap">
+    <span class="ey">Industries</span>
+    <h2>Built for environments<br>where AI is hardest.</h2>
+    <p class="lead">We specialize in the industries generic AI vendors ignore — where data sovereignty, latency, and reliability are non-negotiable.</p>
+    <div style="margin-top:52px">
+      <div class="itabs" role="tablist">
+        <button class="tb active" onclick="sT('saas')">B2B SaaS</button>
+        <button class="tb" onclick="sT('mining')">Mining &amp; Resources</button>
+        <button class="tb" onclick="sT('defense')">Defense &amp; Security</button>
+        <button class="tb" onclick="sT('energy')">Energy &amp; Utilities</button>
+        <button class="tb" onclick="sT('robotics')">Robotics</button>
+      </div>
+      <div>
+        <div class="ipanel active" id="i-saas">
+          <div class="ileft"><h3>Your product, now intelligent.</h3><p>Your customers expect AI. Your roadmap is full of AI features. Your engineers are maxed on the core product. We are the AI team you can't hire fast enough — embedded in your sprint cycle, shipping features your customers will pay more for.</p>
+            <div class="iouts">
+              <div class="iout"><div class="iico">⚡</div><div class="iotext"><strong>3–4× faster AI feature development</strong><span>Compared to building in-house from scratch</span></div></div>
+              <div class="iout"><div class="iico">💰</div><div class="iotext"><strong>10–30% ACV uplift on AI-powered tiers</strong><span>When AI is core to the product, not a wrapper</span></div></div>
+              <div class="iout"><div class="iico">🔒</div><div class="iotext"><strong>IP stays yours, always</strong><span>Models trained on your data belong to you, not us</span></div></div>
             </div>
-
-            <div class="hero-stats">
-                <div>
-                    <div class="stat-label">Edge AI Market</div>
-                    <div>$61B by 2028</div>
-                </div>
-                <div>
-                    <div class="stat-label">Federated ML CAGR</div>
-                    <div>32% through 2029</div>
-                </div>
-                <div>
-                    <div class="stat-label">AI M&A (2020–2024)</div>
-                    <div>$2.3T aggregate</div>
-                </div>
-            </div>
+          </div>
+          <div class="uccards">
+            <div class="uccard"><span class="uctag">Analytics SaaS</span><h4>Predictive alerts embedded in dashboard</h4><p>Fine-tuned anomaly detection surfacing actionable alerts in the customer's existing workflow — no new UI, zero friction adoption.</p></div>
+            <div class="uccard"><span class="uctag">Vertical SaaS</span><h4>Domain LLM fine-tuned on proprietary data</h4><p>A customer-specific language model that speaks your industry's terminology and generates outputs your customers trust.</p></div>
+            <div class="uccard"><span class="uctag">Platform SaaS</span><h4>AI co-pilot for complex workflows</h4><p>Context-aware AI assistant embedded in multi-step enterprise workflows. Reduces task completion time, increases platform stickiness.</p></div>
+          </div>
         </div>
-    </section>
-
-    <!-- THESIS SECTION -->
-    <section class="section section-dark" id="about">
-        <div class="container">
-            <div class="eyebrow">Why We Exist</div>
-            <h2 class="h2">Most AI fails at the edge. We're fixing that — and patenting every step.</h2>
-
-            <div class="thesis-columns">
-                <div class="thesis-card">
-                    <div class="thesis-icon">🚫</div>
-                    <h3>The Problem</h3>
-                    <p>Enterprise AI breaks when it leaves the datacenter. Real-time inference, data sovereignty, and offline operation demands go unmet. Legacy solutions are centralized, slow, and legally risky.</p>
-                </div>
-                <div class="thesis-card">
-                    <div class="thesis-icon">⚙️</div>
-                    <h3>Our Method</h3>
-                    <p>We engineer edge analytics and federated learning stacks that operate sub-100ms latency, preserve data locality, and run in adversarial or offline-first environments. Every architecture becomes IP.</p>
-                </div>
-                <div class="thesis-card">
-                    <div class="thesis-icon">🔒</div>
-                    <h3>The Outcome</h3>
-                    <p>Enterprises embed sovereign AI. We capture patents, licensing revenue, and acquisition interest from NVIDIA, Microsoft, Palantir, and defense primes building the next-gen edge stack.</p>
-                </div>
+        <div class="ipanel" id="i-mining">
+          <div class="ileft"><h3>Intelligence where the signal ends.</h3><p>Underground mines, open-cut pits, remote processing facilities — your most valuable operations have the worst connectivity. We build AI that works entirely on-device, without a cloud handshake, in the harshest conditions.</p>
+            <div class="iouts">
+              <div class="iout"><div class="iico">🎯</div><div class="iotext"><strong>25% improvement in ore discovery rates</strong><span>AI-driven exploration modeling vs geological heuristics</span></div></div>
+              <div class="iout"><div class="iico">🔧</div><div class="iotext"><strong>40% reduction in unplanned downtime</strong><span>Predictive maintenance catching failures 7–14 days early</span></div></div>
+              <div class="iout"><div class="iico">🛡️</div><div class="iotext"><strong>Data sovereignty guaranteed</strong><span>All inference on-premises — no operational data leaves your site</span></div></div>
             </div>
+          </div>
+          <div class="uccards">
+            <div class="uccard"><span class="uctag">Fleet Operations</span><h4>Autonomous haul truck coordination</h4><p>Edge-AI navigation and fleet coordination. Route optimization, terrain adaptation, collision avoidance — without cloud latency.</p></div>
+            <div class="uccard"><span class="uctag">Safety &amp; Compliance</span><h4>Real-time safety monitoring on-device</h4><p>Computer vision detecting PPE compliance, proximity hazards, and fatigue indicators in real time on local hardware.</p></div>
+            <div class="uccard"><span class="uctag">Production Optimization</span><h4>Federated learning across multiple mine sites</h4><p>Shared optimization model trained across your entire portfolio without transferring production data between sites or to the cloud.</p></div>
+          </div>
         </div>
-    </section>
-
-    <!-- CAPABILITIES SECTION -->
-    <section class="section" id="capabilities">
-        <div class="container">
-            <div class="eyebrow">What We Build</div>
-            <h2 class="h2">Deep R&D Capabilities</h2>
-
-            <div class="capability" style="animation-delay: 0.2s;">
-                <div class="capability-content">
-                    <h3>Edge Analytics</h3>
-                    <p>Real-time, sub-100ms inference at the network edge. Compress models, quantize weights, and deploy on heterogeneous hardware—GPUs, CPUs, FPGAs. No latency tax. No cloud roundtrip.</p>
-                </div>
-                <div class="capability-visual">📊</div>
+        <div class="ipanel" id="i-defense">
+          <div class="ileft"><h3>On-platform. Air-gapped. Auditable.</h3><p>Defense AI can't wait for a cloud round-trip. Can't send mission data off-platform. Needs human oversight, explainable outputs, and certified security. We build AI for classified environments — fully air-gapped, with full audit trails.</p>
+            <div class="iouts">
+              <div class="iout"><div class="iico">🎖️</div><div class="iotext"><strong>Decision superiority at the tactical edge</strong><span>Sub-50ms inference for time-critical operations</span></div></div>
+              <div class="iout"><div class="iico">🔐</div><div class="iotext"><strong>Full air-gap capability</strong><span>Zero network dependency — operates in denied environments</span></div></div>
+              <div class="iout"><div class="iico">📋</div><div class="iotext"><strong>Explainable AI with full audit trail</strong><span>Every inference logged, attributable, and reviewable</span></div></div>
             </div>
-
-            <div class="capability reverse" style="animation-delay: 0.3s;">
-                <div class="capability-content">
-                    <h3>Federated Machine Learning</h3>
-                    <p>Train models across distributed nodes—factories, mines, vehicles—without centralizing raw data. Differential privacy by default. Compliant with GDPR, HIPAA, and data-residency mandates.</p>
-                </div>
-                <div class="capability-visual">🔗</div>
-            </div>
-
-            <div class="capability" style="animation-delay: 0.4s;">
-                <div class="capability-content">
-                    <h3>AI Integration Engineering</h3>
-                    <p>Embed intelligence into legacy enterprise stacks. APIs, microservices, real-time data pipelines. Proven with SymX.AI. Turnkey for mining, defense, industrial IoT, and robotics.</p>
-                </div>
-                <div class="capability-visual">🔌</div>
-            </div>
-
-            <div class="capability reverse" style="animation-delay: 0.5s;">
-                <div class="capability-content">
-                    <h3>R2R Communication IP</h3>
-                    <p>Proprietary robot-to-robot intelligence protocols. Decentralized coordination, shared inference, emergent behavior. Architected for autonomous swarms and industrial fleets.</p>
-                </div>
-                <div class="capability-visual">🤖</div>
-            </div>
+          </div>
+          <div class="uccards">
+            <div class="uccard"><span class="uctag">ISR &amp; Surveillance</span><h4>On-platform sensor fusion and classification</h4><p>Multi-modal sensor fusion on-board. Object classification, intent recognition, threat assessment without cloud connectivity.</p></div>
+            <div class="uccard"><span class="uctag">Logistics</span><h4>Predictive logistics for mission-critical assets</h4><p>Predictive maintenance and inventory optimization for critical equipment fleets — operating within classified networks.</p></div>
+            <div class="uccard"><span class="uctag">Communications</span><h4>Secure R2R coordination for autonomous platforms</h4><p>Decentralized coordination protocols for autonomous vehicles in contested electromagnetic environments.</p></div>
+          </div>
         </div>
-    </section>
-
-    <!-- INDUSTRIES SECTION -->
-    <section class="section section-dark" id="industries">
-        <div class="container">
-            <div class="eyebrow">Market Verticals</div>
-            <h2 class="h2">Where Edge AI Matters Most</h2>
-
-            <div class="industries-grid">
-                <div class="industry-card">
-                    <div class="industry-icon">⛏️</div>
-                    <h3>Mining & Heavy Industry</h3>
-                    <p>Real-time defect detection, autonomous fleet coordination, safety monitoring in remote operations.</p>
-                </div>
-                <div class="industry-card">
-                    <div class="industry-icon">🛡️</div>
-                    <h3>Defense & Security</h3>
-                    <p>On-platform inference for tactical systems. Air-gapped networks. Classified data never leaves the perimeter.</p>
-                </div>
-                <div class="industry-card">
-                    <div class="industry-icon">📱</div>
-                    <h3>B2B SaaS</h3>
-                    <p>Embed intelligence into customer deployments. Reduce cloud costs, improve latency, enable offline mode.</p>
-                </div>
-                <div class="industry-card">
-                    <div class="industry-icon">🤖</div>
-                    <h3>Robotics & Autonomous Systems</h3>
-                    <p>Decentralized decision-making. Low-latency coordination. Swarm architectures without central control.</p>
-                </div>
-                <div class="industry-card">
-                    <div class="industry-icon">🏭</div>
-                    <h3>Industrial IoT</h3>
-                    <p>Predictive maintenance, production optimization, equipment health monitoring in real time.</p>
-                </div>
-                <div class="industry-card">
-                    <div class="industry-icon">⚡</div>
-                    <h3>Energy & Utilities</h3>
-                    <p>Grid-edge forecasting, microgrid optimization, anomaly detection in distributed networks.</p>
-                </div>
+        <div class="ipanel" id="i-energy">
+          <div class="ileft"><h3>Grid-edge intelligence.</h3><p>Energy operations generate more sensor data than any cloud system can cost-effectively process. We push intelligence to the edge — substations, turbines, pipelines — where real-time decisions happen and data costs matter.</p>
+            <div class="iouts">
+              <div class="iout"><div class="iico">⚡</div><div class="iotext"><strong>Grid-edge anomaly detection in real time</strong><span>Detecting fault signatures before outages occur</span></div></div>
+              <div class="iout"><div class="iico">🌱</div><div class="iotext"><strong>Renewable generation forecasting</strong><span>ML-driven solar and wind output prediction for dispatch optimization</span></div></div>
+              <div class="iout"><div class="iico">📉</div><div class="iotext"><strong>30–50% reduction in cloud data transfer costs</strong><span>Edge processing reduces the volume of data pushed upstream</span></div></div>
             </div>
+          </div>
+          <div class="uccards">
+            <div class="uccard"><span class="uctag">Grid Operations</span><h4>Substation AI for fault prediction</h4><p>Edge-deployed models monitoring transformer health and line loading — issuing alerts before equipment failure.</p></div>
+            <div class="uccard"><span class="uctag">Renewables</span><h4>Federated learning across distributed wind farms</h4><p>Shared predictive maintenance model trained across your fleet without centralizing proprietary operational data.</p></div>
+            <div class="uccard"><span class="uctag">Oil &amp; Gas</span><h4>Pipeline integrity monitoring with edge AI</h4><p>Acoustic and pressure sensor analysis running on pipeline edge nodes — detecting micro-leaks at the source.</p></div>
+          </div>
         </div>
-    </section>
-
-    <!-- TRACTION SECTION -->
-    <section class="section">
-        <div class="container">
-            <div class="eyebrow">Traction</div>
-            <h2 class="h2">Trusted by Category Leaders</h2>
-
-            <div class="traction-logos">
-                <div class="logo-placeholder">SymX.AI</div>
-                <div class="logo-placeholder">Fortune 500 Mining</div>
-                <div class="logo-placeholder">Defense Contractor</div>
+        <div class="ipanel" id="i-robotics">
+          <div class="ileft"><h3>Robots that think together.</h3><p>The next wave isn't one smart robot — it's a fleet that learns collectively, coordinates without a central controller, and adapts to conditions no human programmed. We build the intelligence layer that makes that possible.</p>
+            <div class="iouts">
+              <div class="iout"><div class="iico">🤖</div><div class="iotext"><strong>Decentralized swarm coordination</strong><span>No single point of failure — resilient by architecture</span></div></div>
+              <div class="iout"><div class="iico">🧠</div><div class="iotext"><strong>Shared inference across the fleet</strong><span>Every robot learns from every other robot's experience</span></div></div>
+              <div class="iout"><div class="iico">📡</div><div class="iotext"><strong>Proprietary R2R communication IP</strong><span>Licensable protocols for robot-to-robot intelligence sharing</span></div></div>
             </div>
-
-            <div class="traction-stats">
-                <div class="stat-block">
-                    <div class="number" data-target="3">0</div>
-                    <p>Active R&D Engagements</p>
-                </div>
-                <div class="stat-block">
-                    <div class="number" data-target="$2M+">$0M+</div>
-                    <p>Contracted Work in Pipeline</p>
-                </div>
-                <div class="stat-block">
-                    <div class="number" data-target="4">0</div>
-                    <p>Patents in Development</p>
-                </div>
-            </div>
+          </div>
+          <div class="uccards">
+            <div class="uccard"><span class="uctag">Industrial Automation</span><h4>Multi-robot task allocation and coordination</h4><p>Dynamic task distribution across a heterogeneous robot fleet — each agent aware of the others' state.</p></div>
+            <div class="uccard"><span class="uctag">Last-Mile Logistics</span><h4>Swarm navigation in unstructured environments</h4><p>Adaptive path planning for robot swarms in warehouses, mine tunnels, or field environments — no pre-mapped routes.</p></div>
+            <div class="uccard"><span class="uctag">IP Licensing</span><h4>R2R communication protocol licensing</h4><p>License our proprietary robot-to-robot intelligence protocols. Reduces your R&amp;D timeline by 12–18 months.</p></div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- IP STRATEGY SECTION -->
-    <section class="section section-dark" id="ip-strategy">
-        <div class="container">
-            <div class="eyebrow">Defensible Moat</div>
-            <h2 class="h2">The Moat Is the Mission</h2>
-            <p style="color: #A0AEC0; font-size: 16px; margin-bottom: 60px; text-align: center; max-width: 700px; margin-left: auto; margin-right: auto;">Every engagement generates defensible IP. Every line of research becomes a licensing asset.</p>
+<!-- WHY EDGE-X -->
+<section class="sec" id="why-edge-x">
+  <div class="wrap">
+    <span class="ey">Why Edge-X</span>
+    <h2>Not a consulting firm.<br>Not a product company.</h2>
+    <p class="lead">We occupy the gap between a strategy deck and a production system. Every engagement produces working software, trained models, and IP you own — in the time it takes most firms to scope a project.</p>
+    <div class="ctbl rv">
+      <div class="ch2">
+        <span class="ch">Capability</span>
+        <span class="ch ex">Edge-X.ai</span>
+        <span class="ch">Big Consulting</span>
+        <span class="ch">In-House Team</span>
+        <span class="ch">AI Product Vendor</span>
+      </div>
+      <div class="cr"><span class="cc">Prototype in 90 days</span><span class="cc ex"><span class="y">✓ Guaranteed</span></span><span class="cc"><span class="n">✗ 6–12 months</span></span><span class="cc"><span class="n">✗ 12–18 months</span></span><span class="cc"><span class="pa">∼ If you fit their mold</span></span></div>
+      <div class="cr"><span class="cc">Works offline / without cloud</span><span class="cc ex"><span class="y">✓ Core capability</span></span><span class="cc"><span class="pa">∼ Not their specialty</span></span><span class="cc"><span class="pa">∼ Possible, expensive</span></span><span class="cc"><span class="n">✗ Cloud-dependent</span></span></div>
+      <div class="cr"><span class="cc">You own 100% of the IP</span><span class="cc ex"><span class="y">✓ Always</span></span><span class="cc"><span class="pa">∼ Depends on contract</span></span><span class="cc"><span class="y">✓ Yes</span></span><span class="cc"><span class="n">✗ Vendor lock-in</span></span></div>
+      <div class="cr"><span class="cc">Data stays on your infrastructure</span><span class="cc ex"><span class="y">✓ Mandatory</span></span><span class="cc"><span class="pa">∼ Not enforced</span></span><span class="cc"><span class="y">✓ Yes</span></span><span class="cc"><span class="n">✗ Requires upload</span></span></div>
+      <div class="cr"><span class="cc">Deep resource &amp; defense expertise</span><span class="cc ex"><span class="y">✓ Specialized</span></span><span class="cc"><span class="pa">∼ Generalist</span></span><span class="cc"><span class="n">✗ Hard to hire</span></span><span class="cc"><span class="n">✗ Horizontal only</span></span></div>
+      <div class="cr"><span class="cc">GTM support for AI features</span><span class="cc ex"><span class="y">✓ Included</span></span><span class="cc"><span class="n">✗ Extra engagement</span></span><span class="cc"><span class="n">✗ Not their job</span></span><span class="cc"><span class="n">✗ Not their job</span></span></div>
+      <div class="cr"><span class="cc">Cost to first working prototype</span><span class="cc ex"><span class="y">$150K–$400K</span></span><span class="cc"><span class="n">$500K–$2M+</span></span><span class="cc"><span class="n">$800K–$2M+</span></span><span class="cc"><span class="pa">$0–$200K/yr (limited)</span></span></div>
+    </div>
+  </div>
+</section>
 
-            <div class="ip-panels">
-                <div class="ip-panel">
-                    <h3>Patents</h3>
-                    <p>Architecture, compression, federated learning algorithms, inference stacks. Filed and pending across edge ML, data sovereignty, and robotics communication protocols.</p>
-                </div>
-                <div class="ip-panel">
-                    <h3>Frameworks</h3>
-                    <p>Proprietary open-source-style SDKs and reference implementations. Become the standard. Lock in ecosystem. Generate community defensibility.</p>
-                </div>
-                <div class="ip-panel">
-                    <h3>Licensing</h3>
-                    <p>Tier enterprise customers, sell SaaS services, license patent portfolio to acquirers. High-margin recurring revenue at scale.</p>
-                </div>
-            </div>
-
-            <div class="ip-callout">
-                Every line of research becomes a defensible asset.
-            </div>
+<!-- TEAM -->
+<section class="sec sec-dk" id="team">
+  <div class="wrap">
+    <span class="ey">The Team</span>
+    <h2>A century of hard-won<br>AI and IoT experience.</h2>
+    <p class="lead">No junior associates. No generalist consultants. Every person on your project has shipped production AI, built enterprise SaaS from zero to scale, and operated in the industries we serve.</p>
+    <div class="egrid rv">
+      <div class="ecard"><div class="enum">100+</div><h4>Years Combined Experience</h4><p>In AI, IoT, and product GTM across enterprise software, heavy industry, and defense programs.</p></div>
+      <div class="ecard"><div class="enum">3</div><h4>Core Domains</h4><p>Edge AI engineering, federated ML systems, and enterprise product commercialization — not generalists.</p></div>
+      <div class="ecard"><div class="enum">4+</div><h4>Patents in Development</h4><p>Active patent filings across edge inference optimization, federated learning protocols, and R2R communication.</p></div>
+      <div class="ecard"><div class="enum">$0</div><h4>Overhead Passed to You</h4><p>No partner billing rates. No MBA associates. You pay for senior engineering and domain expertise only.</p></div>
+    </div>
+    <div class="tbio rv">
+      <div><div class="tyrs">100</div><div class="tyrsl">Years Combined<br>AI + IoT + GTM</div></div>
+      <div class="tbt">
+        <h3>Built by practitioners, not theorists.</h3>
+        <p>The Edge-X.ai team has shipped AI systems into production across mining operations, SaaS platforms, industrial IoT deployments, and defense programs. We've been the in-house engineers at the companies you're trying to compete with.</p>
+        <p>We don't write whitepapers about AI. We write code that runs at the edge, in the dark, without a cloud handshake — and we've been doing it before "edge AI" was a category.</p>
+        <div class="doms">
+          <span class="dtag">Edge Inference</span><span class="dtag">Federated Learning</span><span class="dtag">TinyML</span>
+          <span class="dtag">Computer Vision</span><span class="dtag">LLM Fine-Tuning</span><span class="dtag">Industrial IoT</span>
+          <span class="dtag">Defense AI</span><span class="dtag">SaaS GTM</span><span class="dtag">IP Strategy</span><span class="dtag">Enterprise Sales</span>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- TEAM SECTION -->
-    <section class="section" id="team">
-        <div class="container">
-            <div class="eyebrow">Founding Team</div>
-            <h2 class="h2">Built by Edge AI Veterans</h2>
+<!-- IP & RESEARCH -->
+<section class="sec" id="ip">
+  <div class="wrap">
+    <span class="ey">IP &amp; Research</span>
+    <h2>The moat is the mission.</h2>
+    <p class="lead">Every engagement produces defensible intellectual property. Patents, frameworks, and protocols that compound in value.</p>
+    <div class="ipgrid rv">
+      <div class="ipcard"><span class="ipbadge pat">Patent Pending</span><h3>Adaptive Edge Inference Optimizer</h3><p>Dynamic model compression adapting inference precision to device power budget, temperature, and latency requirements in real time. Full-accuracy AI on constrained hardware.</p><div class="ipst">Filing in progress · 2026</div></div>
+      <div class="ipcard"><span class="ipbadge frm">Framework</span><h3>FedX Federated Learning Protocol</h3><p>Secure aggregation framework optimized for high-latency, intermittent-connectivity environments. Outperforms FedAvg by 34% in convergence speed under dropout conditions.</p><div class="ipst">Internal deployment · Productizing 2026</div></div>
+      <div class="ipcard"><span class="ipbadge pat">Patent Pending</span><h3>Differential Privacy for Industrial Time-Series</h3><p>Novel differential privacy mechanism for industrial sensor streams. Maintains model utility while providing formal privacy guarantees across competing operators.</p><div class="ipst">Filing in progress · 2026</div></div>
+      <div class="ipcard"><span class="ipbadge pro">Protocol</span><h3>R2R Intelligence Mesh Protocol</h3><p>Decentralized inter-robot intelligence sharing. Shared inference and emergent coordination without a central controller, in denied communications environments.</p><div class="ipst">Prototype complete · Patent filing Q3 2026</div></div>
+      <div class="ipcard"><span class="ipbadge frm">Framework</span><h3>EdgeDeploy: Zero-Friction AI Deployment</h3><p>End-to-end toolchain for deploying, monitoring, and updating AI models on heterogeneous edge hardware at scale. OTA updates, A/B rollouts, rollback, and full audit logging.</p><div class="ipst">Internal use · Licensing discussions open</div></div>
+      <div class="ipcard"><span class="ipbadge pat">Research</span><h3>Multi-Site Anomaly Correlation Engine</h3><p>Cross-site anomaly correlation using federated pattern matching — identifying systemic failure signatures across distributed assets without exposing site-level data.</p><div class="ipst">Research phase · Patent targeting 2027</div></div>
+    </div>
+    <div style="margin-top:40px;text-align:center"><a href="#contact" class="btn btn-o">License Our IP — Inquire</a></div>
+  </div>
+</section>
 
-            <div class="team-grid">
-                <div class="team-card">
-                    <div class="team-avatar">AA</div>
-                    <h3>Ash Agarwal</h3>
-                    <div class="team-role">CEO & Co-Founder</div>
-                    <p>Enterprise AI architect. Built SymX.AI's edge analytics stack. 8+ years scaling AI from lab to production. Focused on enterprise R&D partnerships and licensing strategy.</p>
-                </div>
-                <div class="team-card">
-                    <div class="team-avatar">SP</div>
-                    <h3>Saikat Prabhakar</h3>
-                    <div class="team-role">CTO & Co-Founder</div>
-                    <p>Distributed systems engineer. Expert in federated learning, embedded inference, and robotics communication. Led SymX.AI's architecture team. Patents in edge ML and autonomous systems.</p>
-                </div>
-            </div>
+<!-- ENGAGEMENTS -->
+<section class="sec sec-alt" id="engagements">
+  <div class="wrap">
+    <span class="ey">Engagements</span>
+    <h2>Three ways to work with us.</h2>
+    <p class="lead">Designed to match where you are — from a fast prototype sprint to a full R&amp;D partnership to pure IP licensing.</p>
+    <div class="engrid rv">
+      <div class="encard">
+        <div class="etype">Sprint</div>
+        <h3>90-Day AI Prototype</h3>
+        <div class="etl">2-week diagnostic + 10-week build</div>
+        <p>The fastest path from "we need AI" to a working, customer-demonstrable prototype. Fixed scope. Fixed timeline. Fixed price. No surprises.</p>
+        <ul class="enlist">
+          <li>2-week technical diagnostic and architecture brief</li>
+          <li>One scoped AI capability, production-quality code</li>
+          <li>3 sprint demos with working software</li>
+          <li>Deployment documentation and handoff</li>
+          <li>30-day post-launch optimization support</li>
+        </ul>
+        <div style="margin-top:24px"><a href="#contact" class="btn btn-o">Start the Sprint</a></div>
+      </div>
+      <div class="encard feat">
+        <span class="fbadge">Most Popular</span>
+        <div class="etype">Partnership</div>
+        <h3>Full R&amp;D Partnership</h3>
+        <div class="etl">6–18 month ongoing engagement</div>
+        <p>Embedded AI R&amp;D team delivering multiple capabilities, shared IP development, and go-to-market support. For companies where AI is strategic, not tactical.</p>
+        <ul class="enlist">
+          <li>Dedicated senior AI engineering team</li>
+          <li>Monthly IP development milestones</li>
+          <li>Patent strategy and filing support</li>
+          <li>AI feature GTM: positioning, pricing, launch</li>
+          <li>Quarterly reviews with acquisition readiness scoring</li>
+          <li>Option to co-own derivative IP</li>
+        </ul>
+        <div style="margin-top:24px"><a href="#contact" class="btn btn-p">Start the Conversation</a></div>
+      </div>
+      <div class="encard">
+        <div class="etype">Licensing</div>
+        <h3>IP &amp; Protocol Licensing</h3>
+        <div class="etl">License-only, no engagement required</div>
+        <p>License our existing patents, frameworks, and protocols. 12–18 months of R&amp;D head start without the build cost. Perpetual or term licenses available.</p>
+        <ul class="enlist">
+          <li>FedX Federated Learning Protocol</li>
+          <li>R2R Intelligence Mesh Protocol</li>
+          <li>EdgeDeploy deployment toolchain</li>
+          <li>Integration support included (first 90 days)</li>
+          <li>Co-development option available</li>
+        </ul>
+        <div style="margin-top:24px"><a href="#contact" class="btn btn-o">License Our IP</a></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div class="team-advisory">
-                <h4>Advisory Board</h4>
-                <p>Expanding with industry leaders in defense AI, industrial automation, and M&A strategy. Details coming soon.</p>
-            </div>
+<!-- FAQ -->
+<section class="sec sec-dk" id="faq">
+  <div class="wrap" style="text-align:center"><span class="ey">FAQ</span><h2>Questions we get asked<br>before every engagement.</h2></div>
+  <div class="wrap">
+    <div class="flist">
+      <div class="fi"><button class="fq" onclick="tF(this)" aria-expanded="false">Do we actually own the code and models you build?<span class="fico">+</span></button><div class="fa"><p>Yes, completely. All code, trained models, and IP derived from your data belongs to you. We retain no license to use anything we build for you — and we put that in writing before we start. The only IP we retain is our proprietary pre-built tooling and protocols, which we license to you separately if used.</p></div></div>
+      <div class="fi"><button class="fq" onclick="tF(this)" aria-expanded="false">Our data is highly sensitive. How do you handle that?<span class="fico">+</span></button><div class="fa"><p>We build inside your environment — your cloud account, your on-premise infrastructure, your air-gapped network. No data leaves your perimeter. We can operate under any classification level and support NDAs, data processing agreements, and security clearance protocols. Data sovereignty is the core technical architecture we design around.</p></div></div>
+      <div class="fi"><button class="fq" onclick="tF(this)" aria-expanded="false">How is 90 days realistic? Other firms quoted us 12 months.<span class="fico">+</span></button><div class="fa"><p>Because we've built this before. Most firms spend 6 months on discovery for problems we've already solved in prior engagements. We bring pre-built frameworks, reusable components, and institutional knowledge from similar deployments — so your 90 days is almost entirely building, not learning. We also scope tightly: the 90-day prototype is one well-defined capability, not the entire AI roadmap.</p></div></div>
+      <div class="fi"><button class="fq" onclick="tF(this)" aria-expanded="false">We're a B2B SaaS company — do we need edge AI or is cloud AI fine?<span class="fico">+</span></button><div class="fa"><p>Depends entirely on your customers. If they operate in connectivity-constrained environments, cloud AI will fail them. If they're in regulated industries, cloud AI creates compliance risk. And if you're paying per-API-call for inference, edge deployment cuts COGS dramatically at scale. We'll tell you honestly in the diagnostic which approach is right — we're not dogmatic about the edge.</p></div></div>
+      <div class="fi"><button class="fq" onclick="tF(this)" aria-expanded="false">What does it cost?<span class="fico">+</span></button><div class="fa"><p>The 90-Day Prototype Sprint starts at $150,000 for a single, well-scoped capability. Full R&amp;D Partnerships are typically $250,000–$800,000 for a 6-month engagement. IP licensing is priced per protocol and use case. Our 2-week diagnostic is $15,000, credited in full against any subsequent engagement.</p></div></div>
+      <div class="fi"><button class="fq" onclick="tF(this)" aria-expanded="false">Can you work alongside our existing engineering team?<span class="fico">+</span></button><div class="fa"><p>That's our preferred model. We embed into your sprint cycle, use your existing tools, and treat your engineers as permanent partners. The goal is knowledge transfer — by the time we're done, your team can maintain and extend the systems we've built without us.</p></div></div>
+      <div class="fi"><button class="fq" onclick="tF(this)" aria-expanded="false">Do you work with companies outside the US?<span class="fico">+</span></button><div class="fa"><p>Yes. We work globally, with the exception of defense engagements where export control regulations apply. For resource industry and B2B SaaS clients, geography is not a constraint — we've deployed systems across North America, Australia, Southeast Asia, and Europe.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="fcta" id="contact">
+  <div class="wrap">
+    <span class="ey">Start a Project</span>
+    <h2>Your competitors aren't<br>waiting. Neither should you.</h2>
+    <p>Tell us what you're building. We'll respond within 24 hours with a concrete next step — not a sales pitch.</p>
+    <form class="cform" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onsubmit="hS(event)" novalidate>
+      <input type="hidden" name="form-name" value="contact">
+      <p class="bof"><label>Don't fill this out: <input name="bot-field"></label></p>
+      <div class="frow">
+        <div class="fg"><label for="n">Full Name *</label><input type="text" id="n" name="name" placeholder="Alex Chen" required autocomplete="name"></div>
+        <div class="fg"><label for="co">Company *</label><input type="text" id="co" name="company" placeholder="Acme Corp" required autocomplete="organization"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label for="em">Work Email *</label><input type="email" id="em" name="email" placeholder="alex@acme.com" required autocomplete="email"></div>
+        <div class="fg">
+          <label for="it">I am *</label>
+          <select id="it" name="inquiry-type" required>
+            <option value="" disabled selected>Select one</option>
+            <option value="b2b-saas">B2B SaaS company</option>
+            <option value="mining">Mining / Resource industry</option>
+            <option value="defense">Defense / Government</option>
+            <option value="energy">Energy / Utilities</option>
+            <option value="robotics">Robotics / Autonomous systems</option>
+            <option value="investor">Investor</option>
+            <option value="other">Other</option>
+          </select>
         </div>
-    </section>
+      </div>
+      <div class="fg"><label for="ms">What are you trying to build? *</label><textarea id="ms" name="message" placeholder="Brief description of the problem, your current stack, and timeline if known..." required></textarea></div>
+      <button type="submit" class="fsub" id="sb">Send — We'll respond in 24 hours</button>
+    </form>
+    <div class="falt">Prefer email? <a href="mailto:hello@edge-x.ai">hello@edge-x.ai</a> &nbsp;·&nbsp; Investors: <a href="mailto:investors@edge-x.ai">investors@edge-x.ai</a></div>
+  </div>
+</section>
 
-    <!-- CONTACT / CTA SECTION -->
-    <section class="cta-section" id="contact">
-        <div class="container">
-            <div class="eyebrow" style="text-align:center; margin-bottom:16px;">Contact</div>
-            <h2 class="h2">Start at the edge.</h2>
-            <p style="color:#A0AEC0; text-align:center; margin-bottom:48px; font-size:18px;">If you're building AI for environments where data can't leave, we should talk.</p>
+</main>
 
-            <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contactForm" style="max-width:600px; margin:0 auto 48px auto;">
-                <input type="hidden" name="form-name" value="contact">
-                <p style="display:none;"><input name="bot-field"></p>
+<footer>
+  <div class="wrap">
+    <div class="ftin">
+      <div class="ftl"><span class="ftlogo">EDGE-X <span>.AI</span></span><span class="ftcopy">&copy; 2026 Edge-X.ai. All IP rights reserved.</span></div>
+      <nav class="ftlinks">
+        <a href="#services">Services</a>
+        <a href="#industries">Industries</a>
+        <a href="#ip">IP &amp; Research</a>
+        <a href="#engagements">Engagements</a>
+        <a href="#contact">Contact</a>
+        <a href="mailto:hello@edge-x.ai">hello@edge-x.ai</a>
+        <a href="https://linkedin.com/company/edge-x-ai" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </nav>
+    </div>
+  </div>
+</footer>
 
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
-                    <div>
-                        <label style="display:block; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#A0AEC0; margin-bottom:8px;">Name</label>
-                        <input type="text" name="name" required placeholder="Your name"
-                            style="width:100%; padding:14px 16px; background:rgba(255,255,255,0.04); border:1px solid rgba(30,30,46,0.8); border-radius:4px; color:#FFFFFF; font-size:15px; font-family:inherit; outline:none; transition:border-color 0.3s;"
-                            onfocus="this.style.borderColor='#00F0FF'" onblur="this.style.borderColor='rgba(30,30,46,0.8)'">
-                    </div>
-                    <div>
-                        <label style="display:block; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#A0AEC0; margin-bottom:8px;">Company</label>
-                        <input type="text" name="company" placeholder="Your company"
-                            style="width:100%; padding:14px 16px; background:rgba(255,255,255,0.04); border:1px solid rgba(30,30,46,0.8); border-radius:4px; color:#FFFFFF; font-size:15px; font-family:inherit; outline:none; transition:border-color 0.3s;"
-                            onfocus="this.style.borderColor='#00F0FF'" onblur="this.style.borderColor='rgba(30,30,46,0.8)'">
-                    </div>
-                </div>
+<script>
+  // Nav scroll
+  const nv=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nv.classList.toggle('scrolled',window.scrollY>40),{passive:true});
 
-                <div style="margin-bottom:16px;">
-                    <label style="display:block; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#A0AEC0; margin-bottom:8px;">Email</label>
-                    <input type="email" name="email" required placeholder="your@company.com"
-                        style="width:100%; padding:14px 16px; background:rgba(255,255,255,0.04); border:1px solid rgba(30,30,46,0.8); border-radius:4px; color:#FFFFFF; font-size:15px; font-family:inherit; outline:none; transition:border-color 0.3s;"
-                        onfocus="this.style.borderColor='#00F0FF'" onblur="this.style.borderColor='rgba(30,30,46,0.8)'">
-                </div>
+  // Hamburger
+  const hb=document.getElementById('hbg'),mb=document.getElementById('mob');
+  hb.addEventListener('click',()=>{
+    const o=mb.classList.toggle('open');
+    hb.classList.toggle('open',o);
+    hb.setAttribute('aria-expanded',o);
+    document.body.style.overflow=o?'hidden':'';
+  });
+  function cM(){mb.classList.remove('open');hb.classList.remove('open');hb.setAttribute('aria-expanded',false);document.body.style.overflow='';}
+  window.addEventListener('resize',()=>{if(window.innerWidth>960)cM();});
 
-                <div style="margin-bottom:16px;">
-                    <label style="display:block; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#A0AEC0; margin-bottom:8px;">I am a</label>
-                    <select name="type" required
-                        style="width:100%; padding:14px 16px; background:rgba(10,10,15,0.9); border:1px solid rgba(30,30,46,0.8); border-radius:4px; color:#FFFFFF; font-size:15px; font-family:inherit; outline:none; appearance:none; cursor:pointer; transition:border-color 0.3s;"
-                        onfocus="this.style.borderColor='#00F0FF'" onblur="this.style.borderColor='rgba(30,30,46,0.8)'">
-                        <option value="" disabled selected>Select one...</option>
-                        <option value="enterprise">Enterprise / Industrial Customer</option>
-                        <option value="saas">B2B SaaS Company</option>
-                        <option value="investor">Investor / VC</option>
-                        <option value="partner">Potential Partner</option>
-                        <option value="other">Other</option>
-                    </select>
-                </div>
+  // Tabs
+  function sT(id){
+    document.querySelectorAll('.tb').forEach(b=>{const a=b.getAttribute('onclick').includes("'"+id+"'");b.classList.toggle('active',a);b.setAttribute('aria-selected',a);});
+    document.querySelectorAll('.ipanel').forEach(p=>p.classList.toggle('active',p.id==='i-'+id));
+  }
 
-                <div style="margin-bottom:24px;">
-                    <label style="display:block; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#A0AEC0; margin-bottom:8px;">Message</label>
-                    <textarea name="message" rows="4" required placeholder="What are you building? What's the edge constraint?"
-                        style="width:100%; padding:14px 16px; background:rgba(255,255,255,0.04); border:1px solid rgba(30,30,46,0.8); border-radius:4px; color:#FFFFFF; font-size:15px; font-family:inherit; outline:none; resize:vertical; transition:border-color 0.3s;"
-                        onfocus="this.style.borderColor='#00F0FF'" onblur="this.style.borderColor='rgba(30,30,46,0.8)'"></textarea>
-                </div>
+  // FAQ
+  function tF(btn){
+    const a=btn.nextElementSibling,o=a.classList.toggle('open');
+    btn.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);
+    document.querySelectorAll('.fq').forEach(x=>{if(x!==btn){x.classList.remove('open');x.setAttribute('aria-expanded',false);x.nextElementSibling.classList.remove('open');}});
+  }
 
-                <button type="submit"
-                    style="width:100%; padding:16px; background:#00F0FF; color:#0A0A0F; border:none; border-radius:4px; font-size:16px; font-weight:700; font-family:inherit; cursor:pointer; letter-spacing:0.5px; transition:all 0.3s;"
-                    onmouseover="this.style.boxShadow='0 0 30px rgba(0,240,255,0.5)'; this.style.transform='translateY(-2px)'"
-                    onmouseout="this.style.boxShadow='none'; this.style.transform='none'"
-                    id="submitBtn">
-                    Send Message →
-                </button>
+  // Reveal
+  const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target);}}),{threshold:.08,rootMargin:'0px 0px -50px 0px'});
+  document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
 
-                <p id="formSuccess" style="display:none; text-align:center; color:#00F0FF; margin-top:16px; font-weight:600;">Message received. We'll be in touch within 24 hours.</p>
-            </form>
+  // Scroll spy
+  window.addEventListener('scroll',()=>{
+    let c='';document.querySelectorAll('section[id]').forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id;});
+    document.querySelectorAll('.nlinks a').forEach(a=>{a.style.color=a.getAttribute('href')==='#'+c?'var(--c)':'';});
+  },{passive:true});
 
-            <div style="display:flex; justify-content:center; gap:32px; flex-wrap:wrap;">
-                <a href="mailto:hello@edge-x.ai" style="color:#A0AEC0; text-decoration:none; font-size:14px; transition:color 0.3s;" onmouseover="this.style.color='#00F0FF'" onmouseout="this.style.color='#A0AEC0'">hello@edge-x.ai</a>
-                <a href="mailto:investors@edge-x.ai" style="color:#A0AEC0; text-decoration:none; font-size:14px; transition:color 0.3s;" onmouseover="this.style.color='#00F0FF'" onmouseout="this.style.color='#A0AEC0'">investors@edge-x.ai</a>
-                <a href="https://linkedin.com/company/edge-x-ai" target="_blank" rel="noopener" style="color:#A0AEC0; text-decoration:none; font-size:14px; transition:color 0.3s;" onmouseover="this.style.color='#00F0FF'" onmouseout="this.style.color='#A0AEC0'">LinkedIn</a>
-            </div>
-        </div>
-    </section>
-    </main>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="container" style="max-width:1400px; margin:0 auto; padding:40px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-            <p style="color:#4A5568; font-size:14px;">&copy; 2026 Edge-X.ai, Inc. All rights reserved. All IP protected.</p>
-            <div style="display:flex; gap:24px; align-items:center;">
-                <a href="mailto:hello@edge-x.ai" style="color:#4A5568; text-decoration:none; font-size:14px; transition:color 0.3s;" onmouseover="this.style.color='#00F0FF'" onmouseout="this.style.color='#4A5568'">hello@edge-x.ai</a>
-                <a href="https://linkedin.com/company/edge-x-ai" target="_blank" rel="noopener" style="color:#4A5568; text-decoration:none; font-size:14px; transition:color 0.3s;" onmouseover="this.style.color='#00F0FF'" onmouseout="this.style.color='#4A5568'">LinkedIn</a>
-                <a href="/sitemap.xml" style="color:#4A5568; text-decoration:none; font-size:14px; transition:color 0.3s;" onmouseover="this.style.color='#00F0FF'" onmouseout="this.style.color='#4A5568'">Sitemap</a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // ─── INTERSECTION OBSERVER ───────────────────────────────────────────
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
-
-        document.querySelectorAll('.capability, .industry-card, .thesis-card').forEach(el => {
-            observer.observe(el);
-        });
-
-        // ─── NAV SCROLL ──────────────────────────────────────────────────────
-        const navbar = document.getElementById('navbar');
-        const navLinks = document.querySelectorAll('nav .nav-links a');
-
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 50);
-
-            // Scroll spy: highlight active section
-            const sections = document.querySelectorAll('section[id]');
-            let current = '';
-            sections.forEach(section => {
-                if (window.scrollY >= section.offsetTop - 120) {
-                    current = section.id;
-                }
-            });
-            navLinks.forEach(link => {
-                link.style.color = link.getAttribute('href') === '#' + current ? '#00F0FF' : '';
-            });
-        }, { passive: true });
-
-        // ─── ANIMATED STAT COUNTERS ──────────────────────────────────────────
-        function animateCounter(el) {
-            const target = el.getAttribute('data-target');
-            if (!target) return;
-            const isFloat = target.includes('.');
-            const numeric = parseFloat(target.replace(/[^0-9.]/g, ''));
-            const prefix = target.match(/^[^0-9]*/)[0];
-            const suffix = target.match(/[^0-9.]*$/)[0];
-            const duration = 1800;
-            const start = performance.now();
-            const ease = t => t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
-
-            function step(now) {
-                const t = Math.min((now - start) / duration, 1);
-                const val = ease(t) * numeric;
-                el.textContent = prefix + (isFloat ? val.toFixed(1) : Math.floor(val)) + suffix;
-                if (t < 1) requestAnimationFrame(step);
-            }
-            requestAnimationFrame(step);
-        }
-
-        const statObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    animateCounter(entry.target);
-                    statObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.5 });
-
-        document.querySelectorAll('.number[data-target]').forEach(el => {
-            statObserver.observe(el);
-        });
-
-        // ─── SCROLL HELPERS ──────────────────────────────────────────────────
-        function scrollToSection(sectionId) {
-            document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-        }
-        function scrollToContact() {
-            document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-        }
-        function downloadThesis() {
-            document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // ─── MOBILE MENU ─────────────────────────────────────────────────────
-        const hamburger = document.getElementById('hamburger');
-        const mobileMenu = document.getElementById('mobileMenu');
-
-        hamburger?.addEventListener('click', () => {
-            const isOpen = mobileMenu.classList.toggle('open');
-            hamburger.classList.toggle('active', isOpen);
-            hamburger.setAttribute('aria-expanded', isOpen);
-            document.body.style.overflow = isOpen ? 'hidden' : '';
-        });
-
-        function closeMobileMenu() {
-            mobileMenu?.classList.remove('open');
-            hamburger?.classList.remove('active');
-            hamburger?.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = '';
-        }
-
-        // Close on ESC
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') closeMobileMenu();
-        });
-
-        // ─── CONTACT FORM ────────────────────────────────────────────────────
-        const form = document.getElementById('contactForm');
-        form?.addEventListener('submit', async (e) => {
-            const btn = document.getElementById('submitBtn');
-            const success = document.getElementById('formSuccess');
-            btn.textContent = 'Sending...';
-            btn.disabled = true;
-
-            // If Netlify form submission (normal POST) let it go through
-            // For non-Netlify environments, intercept and show success state
-            if (!window.location.hostname.includes('netlify') && !window.location.hostname.includes('edge-x.ai')) {
-                e.preventDefault();
-                await new Promise(r => setTimeout(r, 800));
-                form.style.display = 'none';
-                success.style.display = 'block';
-            }
-        });
-
-        // ─── KEYBOARD NAV ────────────────────────────────────────────────────
-        document.querySelectorAll('a, button, input, select, textarea').forEach(el => {
-            el.addEventListener('focus', () => el.style.outline = '2px solid #00F0FF');
-            el.addEventListener('blur', () => el.style.outline = '');
-        });
-    </script>
+  // Form
+  function hS(e){
+    e.preventDefault();
+    const btn=document.getElementById('sb'),form=e.target;
+    let ok=true;
+    form.querySelectorAll('[required]').forEach(f=>{if(!f.value.trim()){f.style.borderColor='#ef4444';ok=false;}else f.style.borderColor='';});
+    if(!ok)return;
+    btn.textContent='Sending…';btn.disabled=true;
+    fetch('/',{method:'POST',body:new FormData(form)})
+      .then(()=>{form.innerHTML='<div style="text-align:center;padding:48px 0"><div style="font-size:32px;margin-bottom:14px;color:var(--c)">✓</div><h3 style="font-size:19px;margin-bottom:10px;color:var(--c)">Message received.</h3><p style="color:var(--mu)">We\'ll be in touch within 24 hours.</p></div>';})
+      .catch(()=>{btn.textContent='Send — We\'ll respond in 24 hours';btn.disabled=false;alert('Please email hello@edge-x.ai directly.');});
+  }
+</script>
 </body>
 </html>
-
-<!-- SELF-CRITIQUE:
-
-WHAT WORKS WELL:
-1. Cohesive visual identity — the cyan/purple accent palette with the near-black background creates a premium, tech-forward aesthetic that reads "deep-tech AI" immediately.
-2. Zero-javascript animations — leveraged CSS keyframes and IntersectionObserver to achieve smooth, performant scroll-triggered reveals without React or heavy libraries.
-3. Typography hierarchy — Inter font stacking, aggressive letter-spacing on headings, line-height management, and a clear visual cascade from hero (96px) down through sections (28px–48px) creates strong visual rhythm.
-4. Breathing room — 120px+ section padding, consistent grid gaps, and generous whitespace between elements channels Apple-level minimalism and forces focus.
-5. Semantic structure — single-file HTML with proper heading hierarchy, accessible button labels, and semantic nav makes it SEO-friendly and screen-reader compatible.
-6. Responsive grid system — auto-fit minmax columns and media queries handle mobile, tablet, desktop elegantly without CSS-in-JS or tailwind bloat.
-7. Founder-centric narrative — the "thesis" structure (Problem → Method → Outcome) is clean, compelling, and positions Edge-X as a mission-driven IP factory, not a commodity AI shop.
-
-HONEST WEAKNESSES:
-1. **Static logo/branding** — The nav logo is text-only (EDGE-X .AI). A simple SVG icon would elevate perceived polish. Gradient or animated underline on .AI could be stronger.
-2. **Traction section feels placeholder-heavy** — The "logo" cards for SymX.AI, Fortune 500 Mining, Defense Contractor read as generic. Real logos (even desaturated) or a "Featured In" press section with real publications (VentureBeat, Wired) would be far more credible.
-3. **No dark/light mode toggle** — Single dark-mode design is on-brand, but competitors (Vercel, Anthropic) offer light mode as a accessibility/design signal. Implementing it would add ~100 lines but show sophistication.
-4. **Capability visuals are emoji placeholders** — The 📊 🔗 icons in capability sections are functional but feel DIY. SVG illustrations (simple geometric shapes, data flow diagrams) would read as more enterprise-grade.
-5. **No video/interactive demo** — A 3–5 second loop of edge inference or federated learning in action (rendered as an inline video or lottie animation) would dramatically improve engagement. Text-heavy for such a technical product.
-6. **Blog/resources section missing** — For SEO and thought leadership, a short "Latest" section linking to 2–3 edge-AI use-case articles or whitepapers would boost legitimacy and organic traffic.
-
-WHAT A $500K AGENCY WOULD DO DIFFERENTLY:
-1. **Hero video background** — Replace the CSS dot pattern with a subtle 3–5 second looped video of edge inference, federated learning nodes lighting up, or data flowing without leaving the edge. Hire a motion designer to render it.
-2. **Animated stat counter** — The hero stats ("$61B by 2028") would animate from 0 on scroll-into-view (e.g., using CountUp.js). Creates dynamic visual feedback.
-3. **Custom SVG illustrations** — Commission 4 bespoke illustrations: edge analytics (data nodes), federated learning (distributed mesh), AI integration (API flow), R2R comms (robot network). Geometric, brand-aligned.
-4. **Interactive capability deep-dives** — Each capability card has a "Learn More" that expands a modal or slides in detailed specs, API examples, or customer quote. Increases time-on-page.
-5. **Client testimonials** — A scrolling carousel with 3–4 short quote cards from SymX.AI, a mining customer, or defense contact (even anonymized: "Fortune 500 Mining Company"). Social proof drives conversion.
-6. **Blog/resources sidebar** — "Latest" section with 2–3 recent articles on federated learning or edge AI trends. Links drive SEO and establish thought leadership.
-7. **Custom fonts** — Pair Inter with a serif display font (e.g., Publico, Equity) for h1/h2 to add personality and visual contrast. Current all-sans is clean but slightly generic.
-8. **Form popup or email capture** — Instead of direct mailto links, a modal form captures emails, intent (Enterprise / Investor), and company/focus area. Enables follow-up and lead scoring.
-9. **Micro-interactions** — Subtle hover states (icon scale, border glow intensity), button click ripples, smooth scroll-spy navbar highlight. Polish small moments.
-10. **Analytics integration** — Google Analytics 4, Hotjar heatmaps, Segment tracking for CTAs. Data-driven iteration on messaging and layout.
-
-OVERALL: This site delivers a compelling, founder-friendly narrative in a single, performant file. It's 95% of the way to "enterprise-grade." The remaining 5% (video, custom illustrations, testimonials, interactive modals) would require a design + motion team and would push cost to $100K–$200K in professional services. For a founding-stage deep-tech venture, this version is production-ready and more than sufficient to attract early enterprise conversations and investor interest.
--->

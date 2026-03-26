@@ -1,20 +1,12 @@
 {
   "name": "Edge-X.ai",
   "short_name": "Edge-X",
-  "description": "Deep R&D in edge analytics, federated machine learning, and AI.",
+  "description": "Specialist AI R&D for B2B SaaS, resource industries, and defense.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0A0A0F",
   "theme_color": "#0A0A0F",
-  "orientation": "any",
   "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ],
-  "categories": ["technology", "business"],
-  "lang": "en-US"
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+  ]
 }
